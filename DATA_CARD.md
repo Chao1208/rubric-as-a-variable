@@ -30,7 +30,6 @@ arm `aNN`); codes are not linkable across groups except where the design require
 notes are released only as a boolean (`note_nonempty`, or `备注非空` in the Chinese-keyed final files). Platform
 task numbers are removed; the platform-side ids of G11–G16 items and stability-arm rows are re-keyed with a keyed
 hash (the key is not released). Labels: `MET` / `UNMET` / `CANNOT_ASSESS` (`满足` / `不满足` / `无法判定`), confidence 1–3.
-Annotators never saw any judge output during labelling.
 
 ## Judge verdicts
 
