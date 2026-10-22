@@ -38,19 +38,19 @@
 
 | 表号 | 文件 | 来源 json:字段（`results/analysis/`） | 对应论文位置（v0.10） |
 |---|---|---|---|
-| E1 | `E1.md` / `E1.csv` | `100_four_layer_g1g8.json`: `n.J_items[v]`；`stats` `Jev1`、`Jmu2`、`etaJ`、`Jxi`、`Jshev`（`\|v`） | 图 2(a)、§4.2、附录 C.1 |
-| E1b | `E1b.md` / `E1b.csv` | `135_floor_decomp.json`: `stats` `eta/floor/cross/cov/dcov\|all\|v`；`138_majority_kcurve_null3.json`: `stats dcov_n3\|v`；`132_floor_reference_compare.json`: `stats Fe\|all\|v`；`136_review_r2_misc.json`: `lp.floor.all[v].z0/z196` | 附录图 C1(a)（原图 2(b)）、附录 C.1 |
-| E1c | `E1c.md` / `E1c.csv` | `134_coerror_null_sigma0.json`: `n.unan_items`、`stats eta/eta0/eta_ex\|v`、`lp[v].z0.eta_ex_ident/eta_ex_outer`；`138`: `stats eta0u_n3/exu_n3\|v`；表注 `137_majority_calibrated_null.json`: `t1` | 图 2(b)（原图 2(c)）、§4.2、附录 C.1 |
-| E1d | `E1d.md` / `E1d.csv` | `134`: `stats coerr/null_q/ratio_q/ratio_mu/ratio_indep\|v`、`lp[v].z0.ratio_ident`、`sim.ratio_indep\|all.mean`；`138`: `stats ratio_n3\|v`；表注 `137`: `t1` | 图 2(b)（原图 2(c)）、§4.2、附录 C.1 |
-| E1e | `E1e.md` / `E1e.csv` | `138`: `stats n/d1_obs/d1_n1/d9_obs/elim_obs/elim_n1/elim_n3/delim_n3\|s\|k`（s ∈ all/unan） | 图 2(b)（原图 2(c)）、§4.2、附录 C.1 |
-| E1f | `E1f.md` / `E1f.csv` | `138`: `stats dk_obs/dk_n3\|s\|k\|K`、`drop_obs/drop_n3/ddrop_n3\|s\|k\|5-9`；`u5 dexcess\|s\|k\|5-9` | 图 2(c)（原图 2(e)，K 曲线）、§4.2、附录 C.1 |
-| E1g | `E1g.md` / `E1g.csv` | `141_shape_free_null_bounds.json`: `bounds[g2\|A–D]` `elim\|inf/sup`、`ratio\|inf/sup`、`D9\|inf/sup`、`drop\|inf/sup.primal`；`data.elim_obs`；`feasible_z1` | §4.2、附录 B.3、附录 C.1（v1.0 新增：不设形状时零点的确界） |
-| E2 | `E2.md` / `E2.csv` | `102_judge_instability.json`: `n.P_by_version`、`stats pr_j1flip/pr_dflip/pr_j1flip_vs0/pr_dp\|v`；`136_n8/126_review_invariance_jitter__universe240.json`: `stats r5c_two\|v`、`n.r5_rep[v].unit` | 图 3、§4.3、附录 C.2 |
-| E3 | `E3.md` / `E3.csv` | `46_mixed_effects_g1g8.json`: `primary.mutation_effects[*].n_items/ame_pp/ame_ci_pp`；`97_f11_stats_g1g8.json`: `human.unan_diff_vs_gold[v]`；`98_three_layer_g1g8.json`: `stats dclarity\|v`、`down\|v` | 图 5、§4.5、附录 C.4 |
-| E3b | `E3b.md` / `E3b.csv` | `124_review_price_pool.json`: `stats main/pool/sub/pair/sel\|v`、`own.down_b4k\|v` | 图 5、§4.5、附录 C.4 |
-| E4 | `E4.md` / `E4.csv` | `108_ranking_shift.json`（m8 口径）: `m8.contrast["v\|flip_task\|mean"]`、`["v\|sd\|mean"]`、`["v\|flip_task_cov\|mean"]`；`m8.holm`、`m8.holm_cov`；`m8.versions["v\|swap\|mean"].lb.flip_test/flip_noise` | 附录图 C2（原图 6）、§4.6、附录 C.5 |
-| E5 | `E5.md` / `E5.csv` | `118_m0_human.json`: `stats x_eta{k}/x_cov{k}/x_vq{k}/x_q{k}\|x3`；`136_n8/123_review_select_pools__universe240.json`: `stats eta1c`、`x23`、`sb1` | 图 6（原图 7(b)）、§4.7、附录 C.6 |
-| E6 | `E6.md` / `E6.csv` | `140_rank_anchor_human.json`: `pooled` / `main[u]`（u ∈ `meta.closed_units`）的 `n_tasks_in`、`n_tasks`、`shift.human/judge/diff.tau/sd/dmean`、`perm.human/judge.tau.p`、`main[u].pool.pool`；表注 `pooled.agree.gold/M1.tau` | 附录图 C2(d)(e)、§4.6、附录 C.5（v1.1 新增：排名的人类锚点） |
+| E1 | `E1.md` / `E1.csv` | `100_four_layer_g1g8.json`: `n.J_items[v]`；`stats` `Jev1`、`Jmu2`、`etaJ`、`Jxi`、`Jshev`（`\|v`） | 图 2(a)、§4.2、附录 D.1 |
+| E1b | `E1b.md` / `E1b.csv` | `135_floor_decomp.json`: `stats` `eta/floor/cross/cov/dcov\|all\|v`；`138_majority_kcurve_null3.json`: `stats dcov_n3\|v`；`132_floor_reference_compare.json`: `stats Fe\|all\|v`；`136_review_r2_misc.json`: `lp.floor.all[v].z0/z196` | 附录图 D1(a)（原图 2(b)）、附录 D.1 |
+| E1c | `E1c.md` / `E1c.csv` | `134_coerror_null_sigma0.json`: `n.unan_items`、`stats eta/eta0/eta_ex\|v`、`lp[v].z0.eta_ex_ident/eta_ex_outer`；`138`: `stats eta0u_n3/exu_n3\|v`；表注 `137_majority_calibrated_null.json`: `t1` | 图 2(b)（原图 2(c)）、§4.2、附录 D.1 |
+| E1d | `E1d.md` / `E1d.csv` | `134`: `stats coerr/null_q/ratio_q/ratio_mu/ratio_indep\|v`、`lp[v].z0.ratio_ident`、`sim.ratio_indep\|all.mean`；`138`: `stats ratio_n3\|v`；表注 `137`: `t1` | 图 2(b)（原图 2(c)）、§4.2、附录 D.1 |
+| E1e | `E1e.md` / `E1e.csv` | `138`: `stats n/d1_obs/d1_n1/d9_obs/elim_obs/elim_n1/elim_n3/delim_n3\|s\|k`（s ∈ all/unan） | 图 2(b)（原图 2(c)）、§4.2、附录 D.1 |
+| E1f | `E1f.md` / `E1f.csv` | `138`: `stats dk_obs/dk_n3\|s\|k\|K`、`drop_obs/drop_n3/ddrop_n3\|s\|k\|5-9`；`u5 dexcess\|s\|k\|5-9` | 图 2(c)（原图 2(e)，K 曲线）、§4.2、附录 D.1 |
+| E1g | `E1g.md` / `E1g.csv` | `141_shape_free_null_bounds.json`: `bounds[g2\|A–D]` `elim\|inf/sup`、`ratio\|inf/sup`、`D9\|inf/sup`、`drop\|inf/sup.primal`；`data.elim_obs`；`feasible_z1` | §4.2、附录 C.3、附录 D.1（v1.0 新增：不设形状时零点的确界） |
+| E2 | `E2.md` / `E2.csv` | `102_judge_instability.json`: `n.P_by_version`、`stats pr_j1flip/pr_dflip/pr_j1flip_vs0/pr_dp\|v`；`136_n8/126_review_invariance_jitter__universe240.json`: `stats r5c_two\|v`、`n.r5_rep[v].unit` | 图 3、§4.3、附录 D.2 |
+| E3 | `E3.md` / `E3.csv` | `46_mixed_effects_g1g8.json`: `primary.mutation_effects[*].n_items/ame_pp/ame_ci_pp`；`97_f11_stats_g1g8.json`: `human.unan_diff_vs_gold[v]`；`98_three_layer_g1g8.json`: `stats dclarity\|v`、`down\|v` | 图 5、§4.5、附录 D.4 |
+| E3b | `E3b.md` / `E3b.csv` | `124_review_price_pool.json`: `stats main/pool/sub/pair/sel\|v`、`own.down_b4k\|v` | 图 5、§4.5、附录 D.4 |
+| E4 | `E4.md` / `E4.csv` | `108_ranking_shift.json`（m8 口径）: `m8.contrast["v\|flip_task\|mean"]`、`["v\|sd\|mean"]`、`["v\|flip_task_cov\|mean"]`；`m8.holm`、`m8.holm_cov`；`m8.versions["v\|swap\|mean"].lb.flip_test/flip_noise` | 附录图 D2（原图 6）、§4.6、附录 D.5 |
+| E5 | `E5.md` / `E5.csv` | `118_m0_human.json`: `stats x_eta{k}/x_cov{k}/x_vq{k}/x_q{k}\|x3`；`136_n8/123_review_select_pools__universe240.json`: `stats eta1c`、`x23`、`sb1` | 图 6（原图 7(b)）、§4.7、附录 D.6 |
+| E6 | `E6.md` / `E6.csv` | `140_rank_anchor_human.json`: `pooled` / `main[u]`（u ∈ `meta.closed_units`）的 `n_tasks_in`、`n_tasks`、`shift.human/judge/diff.tau/sd/dmean`、`perm.human/judge.tau.p`、`main[u].pool.pool`；表注 `pooled.agree.gold/M1.tau` | 附录图 D2(d)(e)、§4.6、附录 D.5（v1.1 新增：排名的人类锚点） |
 
 各表 `.md` 里的"来源"一行写的是逐列的字段。`136_n8/` 下的 json 是把簇全集固定为 240 个任务后重算的版本，论文从 v0.6 起使用这个版本。
 
