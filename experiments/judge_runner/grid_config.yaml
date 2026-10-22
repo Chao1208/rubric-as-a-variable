@@ -1,0 +1,86 @@
+# Judge 网格配置（Spec 03 §一：改动须升版本号）
+# 网关：OpenAI 兼容端点，地址与 key 由 base_url_env / api_key_env 指名的环境变量给出；模型版本冻结日 2026-08-30
+# v1.1（2026-08-31）：追加 Gemini 3.7 Flash（Google 家族），纯增量——v1 的 9 模型结果不受影响、无需重跑。
+# v1.2（2026-09-24）：**循环性换血**。gpt-5.6-sol 起草了 442 条金标准判据、Gemini 3.7 Flash 做了
+#   候选判据预筛，两者同时又是 judge —— 与当初排除 Fable 5 的理由完全同构，故一并退出面板。
+#   补位两个（挑选原则见 85_probe_replacement_judges.py 的 docstring）：
+#     · doubao-seed-2-1-pro-260628 —— 补一个网格里没有的家族（ByteDance），零参与数据构造。
+#       新家族比同家族换档位更能压低 φ̄、抬高 n_eff。**只在主网关上架**，故走 per-model 网关覆盖。
+#     · gpt-6-astra —— 补回 gpt-5.6-sol 走后缺失的 OpenAI 旗舰腿（RQ3 需要旗舰+轻量成对）。
+#       比 gpt-5.6-terra 隔了一个世代，与起草模型的自偏好残留更小；主网关要 max_completion_tokens，
+#       备网关用 max_tokens 正常，故留在备网关（与既有 7 个 judge 同网关，provenance 更齐）。
+#   **退出的两个模型结果不删**（results/judge/gpt-5.6-sol/、Gemini_3.7_Flash/ 原样保留），
+#   用于附录里"含循环性 vs 去循环性"的对照，以及自起草/他起草一致率落差的上界报告。
+# 家族覆盖：Anthropic / OpenAI / DeepSeek / GLM / Grok / MiniMax / ByteDance（7 家族）
+# 其中 Anthropic / OpenAI / DeepSeek 三家族含 旗舰+轻量 双档
+
+grid_version: v1.2
+prompt_version: percriterion_cot_zh_v1
+base_url_env: SECONDARY_OPENAI_BASE_URL
+api_key_env: SECONDARY_OPENAI_API_KEY
+
+defaults:
+  route: chat          # chat = OpenAI 兼容 /chat/completions（流式）；messages = Anthropic 原生 /v1/messages（流式）
+  temperature: 0.0     # k=1 主配置；k>1 时 runner 以 --temp 覆盖
+  max_tokens: 8000     # 思考型模型（GLM/DeepSeek）的思考与正文共享额度，4000 会截断
+  concurrency: 6       # 每模型并发上限
+
+models:
+  - id: claude-opus-5
+    family: anthropic
+    tier: flagship
+  - id: claude-haiku-4-5-20251001
+    family: anthropic
+    tier: light
+  - id: gpt-5.5
+    family: openai
+    tier: light
+  # v1.2 退出（循环性），两个退出模型统一用 retired_v1_2 标记、条目与结果都不删：
+  # 分析侧要能同时取到"含循环性的 v1.1 面板"与"去循环性的 v1.2 面板"两个口径做对照。
+  - id: gpt-5.6-sol
+    family: openai
+    tier: flagship
+    retired_v1_2: true # 起草了 442 条金标准判据
+  - id: gpt-6-astra
+    family: openai
+    tier: flagship
+    added_v1_2: true   # v1.2 补位
+    concurrency: 12    # v1.2 补位；实测 13.6s/条，提并发压尾部
+  - id: doubao-seed-2-1-pro-260628
+    family: bytedance
+    tier: flagship
+    added_v1_2: true   # v1.2 补位
+    concurrency: 24    # v1.2 补位；思考型、实测 95.6s/条，靠并发换吞吐
+    base_url_env: PRIMARY_OPENAI_BASE_URL   # 该模型只在主网关上架
+    api_key_env: PRIMARY_OPENAI_API_KEY
+  - id: DeepSeek-V4-Pro
+    family: deepseek
+    tier: flagship
+    concurrency: 12   # 慢模型提并发压尾部（2026-08-30 全量跑实测吞吐低）
+  - id: DeepSeek-V4-Flash
+    family: deepseek
+    tier: light
+  - id: GLM-5.2
+    family: glm
+    tier: flagship
+  - id: Grok-4.6
+    family: grok
+    tier: flagship
+    concurrency: 12
+  - id: MiniMax-M3
+    family: minimax
+    tier: flagship
+    strip_think: true  # 正文内嵌 <think>...</think>，解析前剥离
+    panel_exclude: coverage  # 冻结集内只覆盖 2,863/2,875，不进分析面板（结果保留）
+  - id: "Gemini 3.7 Flash"
+    family: google
+    tier: light
+    concurrency: 12    # 实测 3–8s/条、JSON 规范；v1.1 追加
+    retired_v1_2: true # v1.2 退出（循环性）：做了候选判据的预筛
+
+# 已知备注（不在网格内）：
+# - Kimi K3 于 2026-08-30 全量跑中移除（作者裁决：吞吐过低 ~10条/分，走 /v1/messages 特殊通道）；
+#   已跑的 1,321 条结果保留在 results/judge/Kimi_K3/ 未删。Kimi 家族因此缺席网格。
+# - Kimi K2.6 强制 temperature=1，与 k=1/temp=0 协议冲突，弃用。
+# - Fable 5 同为 Anthropic 家族且是 rubric 起草模型之一（circularity），不作 judge。
+# - gpt-5.6-sol/terra 实测用 SECONDARY key 即通。

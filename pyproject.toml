@@ -1,0 +1,15 @@
+[project]
+name = "rubriclint"
+version = "0.0.1"
+description = "Detect rubric design violations and predict criterion verifiability for LLM-as-judge evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

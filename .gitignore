@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+.DS_Store
+._*
+# decompressed judge verdicts (151_reproduce.py prepare) and reproduction scratch
+results/judge/**/results.jsonl
+checks/

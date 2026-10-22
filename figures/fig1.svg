@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="499.68pt" height="172.08pt" viewBox="0 0 499.68 172.08" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-22T21:20:31.656509</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 172.08 
+L 499.68 172.08 
+L 499.68 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 7.1532 47.472353 
+L 78.6924 47.472353 
+Q 82.6668 47.472353 82.6668 43.491176 
+L 82.6668 11.641765 
+Q 82.6668 7.660588 78.6924 7.660588 
+L 7.1532 7.660588 
+Q 3.1788 7.660588 3.1788 11.641765 
+L 3.1788 43.491176 
+Q 3.1788 47.472353 7.1532 47.472353 
+z
+" clip-path="url(#pf64436652f)" style="fill: #ffffff; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 7.1532 165.912353 
+L 78.6924 165.912353 
+Q 82.6668 165.912353 82.6668 161.931176 
+L 82.6668 65.387647 
+Q 82.6668 61.406471 78.6924 61.406471 
+L 7.1532 61.406471 
+Q 3.1788 61.406471 3.1788 65.387647 
+L 3.1788 161.931176 
+Q 3.1788 165.912353 7.1532 165.912353 
+z
+" clip-path="url(#pf64436652f)" style="fill: #ffffff; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 103.5324 114.654706 
+L 189.9756 114.654706 
+Q 193.95 114.654706 193.95 110.673529 
+L 193.95 61.406471 
+Q 193.95 57.425294 189.9756 57.425294 
+L 103.5324 57.425294 
+Q 99.558 57.425294 99.558 61.406471 
+L 99.558 110.673529 
+Q 99.558 114.654706 103.5324 114.654706 
+z
+" clip-path="url(#pf64436652f)" style="fill: #ffffff; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 217.7964 64.89 
+L 306.7236 64.89 
+Q 310.698 64.89 310.698 60.908824 
+L 310.698 11.641765 
+Q 310.698 7.660588 306.7236 7.660588 
+L 217.7964 7.660588 
+Q 213.822 7.660588 213.822 11.641765 
+L 213.822 60.908824 
+Q 213.822 64.89 217.7964 64.89 
+z
+" clip-path="url(#pf64436652f)" style="fill: #f2f2f2; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 217.7964 165.912353 
+L 306.7236 165.912353 
+Q 310.698 165.912353 310.698 161.931176 
+L 310.698 80.317059 
+Q 310.698 76.335882 306.7236 76.335882 
+L 217.7964 76.335882 
+Q 213.822 76.335882 213.822 80.317059 
+L 213.822 161.931176 
+Q 213.822 165.912353 217.7964 165.912353 
+z
+" clip-path="url(#pf64436652f)" style="fill: #eef3fa; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 332.0604 59.913529 
+L 368.8236 59.913529 
+Q 372.798 59.913529 372.798 55.932353 
+L 372.798 16.618235 
+Q 372.798 12.637059 368.8236 12.637059 
+L 332.0604 12.637059 
+Q 328.086 12.637059 328.086 16.618235 
+L 328.086 55.932353 
+Q 328.086 59.913529 332.0604 59.913529 
+z
+" clip-path="url(#pf64436652f)" style="fill: #ffffff; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 332.0604 144.513529 
+L 368.8236 144.513529 
+Q 372.798 144.513529 372.798 140.532353 
+L 372.798 101.218235 
+Q 372.798 97.237059 368.8236 97.237059 
+L 332.0604 97.237059 
+Q 328.086 97.237059 328.086 101.218235 
+L 328.086 140.532353 
+Q 328.086 144.513529 332.0604 144.513529 
+z
+" clip-path="url(#pf64436652f)" style="fill: #ffffff; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 394.1604 36.524118 
+L 493.0236 36.524118 
+Q 496.998 36.524118 496.998 32.542941 
+L 496.998 9.153529 
+Q 496.998 5.172353 493.0236 5.172353 
+L 394.1604 5.172353 
+Q 390.186 5.172353 390.186 9.153529 
+L 390.186 32.542941 
+Q 390.186 36.524118 394.1604 36.524118 
+z
+" clip-path="url(#pf64436652f)" style="fill: #fafafa; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 394.1604 70.364118 
+L 493.0236 70.364118 
+Q 496.998 70.364118 496.998 66.382941 
+L 496.998 42.993529 
+Q 496.998 39.012353 493.0236 39.012353 
+L 394.1604 39.012353 
+Q 390.186 39.012353 390.186 42.993529 
+L 390.186 66.382941 
+Q 390.186 70.364118 394.1604 70.364118 
+z
+" clip-path="url(#pf64436652f)" style="fill: #fafafa; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 394.1604 104.204118 
+L 493.0236 104.204118 
+Q 496.998 104.204118 496.998 100.222941 
+L 496.998 76.833529 
+Q 496.998 72.852353 493.0236 72.852353 
+L 394.1604 72.852353 
+Q 390.186 72.852353 390.186 76.833529 
+L 390.186 100.222941 
+Q 390.186 104.204118 394.1604 104.204118 
+z
+" clip-path="url(#pf64436652f)" style="fill: #fafafa; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 394.1604 138.044118 
+L 493.0236 138.044118 
+Q 496.998 138.044118 496.998 134.062941 
+L 496.998 110.673529 
+Q 496.998 106.692353 493.0236 106.692353 
+L 394.1604 106.692353 
+Q 390.186 106.692353 390.186 110.673529 
+L 390.186 134.062941 
+Q 390.186 138.044118 394.1604 138.044118 
+z
+" clip-path="url(#pf64436652f)" style="fill: #fafafa; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 394.1604 169.893529 
+L 493.0236 169.893529 
+Q 496.998 169.893529 496.998 165.912353 
+L 496.998 144.513529 
+Q 496.998 140.532353 493.0236 140.532353 
+L 394.1604 140.532353 
+Q 390.186 140.532353 390.186 144.513529 
+L 390.186 165.912353 
+Q 390.186 169.893529 394.1604 169.893529 
+z
+" clip-path="url(#pf64436652f)" style="fill: #fafafa; stroke: #333333; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <defs>
+     <path id="mc797a996a9" d="M 0 2.1 
+C 0.556927 2.1 1.091118 1.878731 1.484924 1.484924 
+C 1.878731 1.091118 2.1 0.556927 2.1 0 
+C 2.1 -0.556927 1.878731 -1.091118 1.484924 -1.484924 
+C 1.091118 -1.878731 0.556927 -2.1 0 -2.1 
+C -0.556927 -2.1 -1.091118 -1.878731 -1.484924 -1.484924 
+C -1.878731 -1.091118 -2.1 -0.556927 -2.1 0 
+C -2.1 0.556927 -1.878731 1.091118 -1.484924 1.484924 
+C -1.091118 1.878731 -0.556927 2.1 0 2.1 
+z
+" style="stroke: #333333; stroke-width: 0.4"/>
+    </defs>
+    <g clip-path="url(#pf64436652f)">
+     <use xlink:href="#mc797a996a9" x="15.3504" y="88.030588" style="fill: #8c8c8c; stroke: #333333; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="line2d_2">
+    <defs>
+     <path id="mf01f85ac13" d="M -2.1 2.1 
+L 2.1 2.1 
+L 2.1 -2.1 
+L -2.1 -2.1 
+z
+" style="stroke: #e69f00; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pf64436652f)">
+     <use xlink:href="#mf01f85ac13" x="15.3504" y="101.715882" style="fill: #e69f00; stroke: #e69f00; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_3">
+    <defs>
+     <path id="m734eaf032d" d="M -0 2.969848 
+L 2.969848 0 
+L 0 -2.969848 
+L -2.969848 -0 
+z
+" style="stroke: #56b4e9; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pf64436652f)">
+     <use xlink:href="#m734eaf032d" x="15.3504" y="115.401176" style="fill: #56b4e9; stroke: #56b4e9; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_4">
+    <defs>
+     <path id="m2166d9c285" d="M 0 -2.1 
+L -2.1 2.1 
+L 2.1 2.1 
+z
+" style="stroke: #009e73; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pf64436652f)">
+     <use xlink:href="#m2166d9c285" x="15.3504" y="129.086471" style="fill: #009e73; stroke: #009e73; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_5">
+    <defs>
+     <path id="m7e054f26c2" d="M -0 2.1 
+L 2.1 -2.1 
+L -2.1 -2.1 
+z
+" style="stroke: #cc79a7; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pf64436652f)">
+     <use xlink:href="#m7e054f26c2" x="15.3504" y="142.771765" style="fill: #cc79a7; stroke: #cc79a7; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="line2d_6">
+    <defs>
+     <path id="m6dc89930cd" d="M -0.7 2.1 
+L 0.7 2.1 
+L 0.7 0.7 
+L 2.1 0.7 
+L 2.1 -0.7 
+L 0.7 -0.7 
+L 0.7 -2.1 
+L -0.7 -2.1 
+L -0.7 -0.7 
+L -2.1 -0.7 
+L -2.1 0.7 
+L -0.7 0.7 
+z
+" style="stroke: #d55e00; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </defs>
+    <g clip-path="url(#pf64436652f)">
+     <use xlink:href="#m6dc89930cd" x="15.3504" y="156.457059" style="fill: #d55e00; stroke: #d55e00; stroke-width: 0.4; stroke-linejoin: miter"/>
+    </g>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(24.9228 25.302408)">金标准判据</text>
+    <text style="font-weight: 700; font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(17.7228 35.299158)">按五项属性撰写</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: middle" x="42.9228" y="75.837176" transform="rotate(-0 42.9228 75.837176)">改写算子</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: start" x="22.8024" y="90.766588" transform="rotate(-0 22.8024 90.766588)">M0 同义改写</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: start" x="22.8024" y="104.451882" transform="rotate(-0 22.8024 104.451882)">M1 复合化</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: start" x="22.8024" y="118.137176" transform="rotate(-0 22.8024 118.137176)">M2 主观化</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: start" x="22.8024" y="131.822471" transform="rotate(-0 22.8024 131.822471)">M3 去自包含</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: start" x="22.8024" y="145.507765" transform="rotate(-0 22.8024 145.507765)">M4 负向化</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'; text-anchor: start" x="22.8024" y="159.193059" transform="rotate(-0 22.8024 159.193059)">M5 粗粒化</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 42.9228 46.228235 
+Q 42.9228 53.692941 42.9228 60.375023 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 44.3228 57.575023 
+L 42.9228 60.375023 
+L 41.5228 57.575023 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(135.954 83.761313)">判定项</text>
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(108.396562 93.801375)">= 同一回答 × 判据版本</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 82.9152 27.815294 
+Q 91.1124 46.974706 99.001753 65.414583 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 99.187508 62.289604 
+L 99.001753 65.414583 
+L 96.613223 63.390991 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 82.9152 113.410588 
+Q 91.1124 108.434118 98.640608 103.863788 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 95.520625 104.120113 
+L 98.640608 103.863788 
+L 96.973678 106.51357 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <!-- judge 面板（$J$ 个） -->
+    <g transform="translate(230.472 28.499294)">
+     <text>
+      <tspan x="0" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">j</tspan>
+      <tspan x="1.904709" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">u</tspan>
+      <tspan x="6.346649" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">d</tspan>
+      <tspan x="10.989838" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">g</tspan>
+      <tspan x="15.597092" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">e</tspan>
+      <tspan x="19.82341" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'"> </tspan>
+      <tspan x="22.216888" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">面</tspan>
+      <tspan x="29.404495" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">板</tspan>
+      <tspan x="36.592102" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">（</tspan>
+      <tspan x="46.640381" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'"> </tspan>
+      <tspan x="49.033859" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">个</tspan>
+      <tspan x="56.221466" y="-0.8125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">）</tspan>
+      <tspan x="43.779709" y="-0.8125" style="font-style: italic; font-size: 7.2px; font-family: 'STIXGeneral'">𝘑</tspan>
+     </text>
+    </g>
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(235.897312 39.054607)">主网格每项 1 次</text>
+    <!-- 重复判定 $R$ 次 -->
+    <g transform="translate(239.724 49.127294)">
+     <text>
+      <tspan x="0" y="-0.9375" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">重</tspan>
+      <tspan x="7.187607" y="-0.9375" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">复</tspan>
+      <tspan x="14.375214" y="-0.9375" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">判</tspan>
+      <tspan x="21.56282" y="-0.9375" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">定</tspan>
+      <tspan x="28.750427" y="-0.9375" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'"> </tspan>
+      <tspan x="35.377411" y="-0.9375" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'"> </tspan>
+      <tspan x="37.770889" y="-0.9375" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">次</tspan>
+      <tspan x="31.143906" y="-0.9375" style="font-style: italic; font-size: 7.2px; font-family: 'STIXGeneral'">𝘙</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(247.86 103.718118)">人类判定</text>
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(247.86 113.78743)">主标注组</text>
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(251.46 123.881493)">重测组</text>
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(244.26 133.943493)">同义对照组</text>
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(244.26 144.08143)">排名锚点组</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 194.1984 73.598824 
+Q 203.886 58.669412 213.14759 44.396518 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 210.449035 45.983276 
+L 213.14759 44.396518 
+L 212.797864 47.507417 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 194.1984 98.481176 
+Q 203.886 107.19 212.991581 115.375608 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 211.845243 112.46255 
+L 212.991581 115.375608 
+L 209.973332 114.544844 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(332.115187 33.507232)">judge 倾向</text>
+    <!-- $p_j$ -->
+    <g transform="translate(347.922 41.891294)">
+     <text>
+      <tspan x="0" y="-0.671875" style="font-style: italic; font-size: 7.2px; font-family: 'STIXGeneral'">𝘱</tspan>
+      <tspan x="3.579422" y="0.408125" style="font-style: italic; font-size: 5.04px; font-family: 'STIXGeneral'">𝘫</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(336.042 118.563982)">人类倾向</text>
+    <!-- $q$ -->
+    <g transform="translate(348.642 126.815294)">
+     <text>
+      <tspan x="0" y="-0.671875" style="font-style: italic; font-size: 7.2px; font-family: 'STIXGeneral'">𝘲</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="patch_19">
+    <path d="M 310.9464 36.275294 
+Q 319.392 36.275294 327.054976 36.275294 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 324.254976 34.875294 
+L 327.054976 36.275294 
+L 324.254976 37.675294 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 310.9464 120.875294 
+Q 319.392 120.875294 327.054976 120.875294 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 324.254976 119.475294 
+L 327.054976 120.875294 
+L 324.254976 122.275294 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(429.192 18.587548)">四层分解</text>
+    <!-- 参照：人类倾向 $q$ -->
+    <g transform="translate(415.368 28.192235)">
+     <text>
+      <tspan x="0" y="-0.875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">参</tspan>
+      <tspan x="7.187607" y="-0.875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">照</tspan>
+      <tspan x="14.375214" y="-0.875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">：</tspan>
+      <tspan x="21.56282" y="-0.875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">人</tspan>
+      <tspan x="28.750427" y="-0.875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">类</tspan>
+      <tspan x="35.938034" y="-0.875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">倾</tspan>
+      <tspan x="43.125641" y="-0.875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">向</tspan>
+      <tspan x="50.313248" y="-0.875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'"> </tspan>
+      <tspan x="52.706726" y="-0.875" style="font-style: italic; font-size: 7.2px; font-family: 'STIXGeneral'">𝘲</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_15">
+    <!-- 惰性 $V_k$ -->
+    <g transform="translate(431.604 52.168235)">
+     <text>
+      <tspan x="0" y="-0.953125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">惰</tspan>
+      <tspan x="7.187607" y="-0.953125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">性</tspan>
+      <tspan x="14.375214" y="-0.953125" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'"> </tspan>
+      <tspan x="16.768692" y="-0.953125" style="font-style: italic; font-size: 7.2px; font-family: 'STIXGeneral'">𝘝</tspan>
+      <tspan x="21.469391" y="0.126875" style="font-style: italic; font-size: 5.04px; font-family: 'STIXGeneral'">𝘬</tspan>
+     </text>
+    </g>
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(398.8665 62.039548)">参照：同一 judge 的金标准</text>
+   </g>
+   <g id="text_16">
+    <!-- 敏感性 $\beta$ -->
+    <g transform="translate(429.66 85.756235)">
+     <text>
+      <tspan x="0" y="-0.921875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">敏</tspan>
+      <tspan x="7.187607" y="-0.921875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">感</tspan>
+      <tspan x="14.375214" y="-0.921875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'">性</tspan>
+      <tspan x="21.56282" y="-0.921875" style="font-weight: 300; font-size: 7.2px; font-family: 'Hiragino Sans GB'"> </tspan>
+      <tspan x="23.956299" y="-0.921875" style="font-style: italic; font-size: 7.2px; font-family: 'STIXNonUnicode'"></tspan>
+     </text>
+    </g>
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(407.592 96.318298)">参照：人类倾向的变化</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(429.192 120.089548)">属性代价</text>
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(414.792 130.158298)">参照：人类多数票</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(429.192 152.970254)">下游排名</text>
+    <text style="font-size: 7.2px; font-family: 'Hiragino Sans GB', 'Arial Unicode MS', 'DejaVu Sans'" transform="translate(400.392 163.003004)">参照：原样重判与人类排名</text>
+   </g>
+   <g id="patch_21">
+    <path d="M 373.0464 23.834118 
+Q 381.492 22.341176 389.166925 20.984469 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 386.165971 20.093246 
+L 389.166925 20.984469 
+L 386.653375 22.850498 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 373.0464 38.763529 
+Q 381.492 46.725882 389.36815 54.151368 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 388.291199 51.21195 
+L 389.36815 54.151368 
+L 386.370445 53.249278 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 373.0464 51.204706 
+Q 381.492 103.208824 389.812144 154.440438 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 390.745192 151.452225 
+L 389.812144 154.440438 
+L 387.981402 151.901071 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 373.0464 110.922353 
+Q 381.492 68.622353 389.784366 27.089829 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 387.863237 29.561521 
+L 389.784366 27.089829 
+L 390.609042 30.109748 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 373.0464 120.875294 
+Q 381.492 104.701765 389.575341 89.22197 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 387.038292 91.055923 
+L 389.575341 89.22197 
+L 389.520274 92.351981 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 373.0464 130.828235 
+Q 381.492 126.598235 389.237839 122.718712 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 386.107344 122.720847 
+L 389.237839 122.718712 
+L 387.36125 125.224389 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 373.0464 138.292941 
+Q 381.492 145.508824 389.342581 152.216324 
+" style="fill: none; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 388.123196 149.333079 
+L 389.342581 152.216324 
+L 386.304354 151.461885 
+z
+" style="fill: #333333; stroke: #333333; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf64436652f">
+   <rect x="1.44" y="1.44" width="496.8" height="169.2"/>
+  </clipPath>
+ </defs>
+</svg>

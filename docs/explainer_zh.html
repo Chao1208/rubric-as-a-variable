@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 撰写者：develop agent（科普讲解页）　时间：2026-10-22 18:32 -->
+<!-- 版本说明：2026-10-22 18:55 develop agent（科普讲解页）加 4 个「给想多看一眼的人」公式小框（第 2、5、6、7 节），页首加作者署名 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>清单怎么写，会改变 AI 打分吗</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#16181d; --panel:#1f232b; --panel2:#262b35; --ink:#ece9e1; --ink2:#b9b5aa; --muted:#8c887f;
+  --line:#3a404c; --blue:#58C4DD; --yellow:#F0C75E; --red:#FC6255; --green:#83C167; --teal:#5CD0B3;
+  --grid:#2d323c;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:17px;line-height:1.85;overflow-x:hidden}
+main{max-width:780px;margin:0 auto;padding:0 16px 80px}
+header.hero{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+.kicker{color:var(--blue);letter-spacing:.12em;font-size:13px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.3;margin:10px 0 14px;font-weight:700}
+h2{font-size:clamp(22px,4.6vw,28px);line-height:1.4;margin:0 0 12px}
+h2 .no{color:var(--yellow);font-family:Georgia,"Times New Roman",serif;font-style:italic;margin-right:.4em}
+h3{font-size:18px;margin:22px 0 6px;color:var(--ink)}
+p{margin:12px 0}
+.byline{color:var(--muted);font-size:14px;line-height:1.7}
+.lead{font-size:19px;color:var(--ink)}
+section{padding:46px 0 30px;border-bottom:1px solid var(--line)}
+.b{color:var(--blue)} .y{color:var(--yellow)} .r{color:var(--red)} .g{color:var(--green)}
+em{font-style:normal;color:var(--yellow)}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:20px 0}
+.lab .tag{display:inline-block;font-size:12px;color:#16181d;background:var(--ink2);border-radius:4px;padding:0 6px;margin-bottom:6px}
+.lab .tag.sim{background:var(--yellow)}
+.lab .tag.real{background:var(--blue)}
+.lab h4{margin:2px 0 8px;font-size:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--panel2);border:1px solid #4a5160;border-radius:999px;
+  padding:6px 14px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+button.on{background:var(--blue);color:#10161a;border-color:var(--blue)}
+input[type=range]{width:100%;accent-color:var(--yellow);min-height:32px}
+.slider-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:15px}
+.read{font-variant-numeric:tabular-nums;color:var(--yellow);min-width:3.5em;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:13px;color:var(--ink2);line-height:1.5}
+.stat .v{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.card{border:1px solid var(--blue);border-radius:12px;padding:12px 14px;background:rgba(88,196,221,.06)}
+.card .t{font-size:12px;color:var(--blue);letter-spacing:.08em}
+.card .n{font-size:30px;font-weight:700;color:var(--ink);line-height:1.3;font-variant-numeric:tabular-nums}
+.card .d{font-size:14px;color:var(--ink2);line-height:1.6}
+.means{border-left:4px solid var(--yellow);background:rgba(240,199,94,.07);padding:10px 14px;margin:22px 0 4px;border-radius:0 10px 10px 0}
+.means b{color:var(--yellow)}
+.guess{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.reveal{display:none;background:var(--panel2);border-radius:10px;padding:10px 14px;margin-top:10px}
+.reveal.show{display:block;animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.crit{font-size:15px;line-height:1.7;background:#11141a;border:1px dashed #4a5160;border-radius:10px;padding:10px 12px;margin:8px 0}
+.crit .who{font-size:12px;color:var(--muted)}
+.flaws{display:grid;gap:12px;margin:16px 0}
+.flaw{background:var(--panel);border-radius:12px;padding:12px 14px;border:1px solid var(--line)}
+.flaw .h{font-weight:700}
+.flaw .pair{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px;font-size:15px;line-height:1.65}
+.flaw .pair div{padding:6px 10px;border-radius:8px}
+.flaw .ok{background:rgba(88,196,221,.09);border-left:3px solid var(--blue)}
+.flaw .bad{background:rgba(252,98,85,.09);border-left:3px solid var(--red)}
+svg{display:block;max-width:100%;height:auto}
+svg.chart{max-width:560px}
+canvas{display:block;width:100%;height:auto;border-radius:10px;background:#11141a}
+.small{font-size:13px;color:var(--muted);line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:5px;min-height:34px;margin:8px 0}
+.chip{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#11141a;animation:pop .25s}
+.chip.y1{background:var(--blue)} .chip.n0{background:var(--red)}
+@keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--ink2);margin:6px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.take{counter-reset:t;list-style:none;padding:0;margin:16px 0}
+.take li{counter-increment:t;position:relative;padding:12px 14px 12px 56px;background:var(--panel);border-radius:12px;margin:10px 0}
+.take li::before{content:counter(t);position:absolute;left:14px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--yellow);color:#16181d;font-weight:700;display:flex;align-items:center;justify-content:center}
+a{color:var(--blue)}
+.tip{position:fixed;pointer-events:none;background:#0d0f13;border:1px solid #4a5160;color:var(--ink);font-size:13px;padding:6px 9px;border-radius:8px;line-height:1.5;display:none;z-index:9;max-width:240px}
+.more{background:#1b1f27;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;padding:4px 14px;margin:18px 0}
+.more summary{cursor:pointer;color:var(--teal);font-size:15px;padding:8px 0;min-height:40px;display:flex;align-items:center}
+.more summary:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.more p{font-size:15.5px;line-height:1.75}
+.mbox{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#11141a;border-radius:10px;padding:10px 12px;margin:10px 0;max-width:100%}
+.mbox math{font-size:1.15em;color:var(--ink)}
+.mrow2{display:grid;grid-template-columns:8.5em 1fr;align-items:center;gap:8px;margin:4px 0}
+.mrow2 math{margin:0}
+.mlab{font-size:13px;color:var(--ink2);line-height:1.5;margin-top:4px}
+@media (max-width:480px){.mbox math{font-size:1em}}
+.mbox.wordeq{text-align:center;font-size:16px;line-height:1.8;color:var(--ink)}
+.byline.author{color:var(--ink2);font-size:15px;margin-bottom:0}
+footer{padding:30px 0;color:var(--muted);font-size:14px}
+@media (max-width:480px){body{font-size:16px} .lab{padding:12px} .card .n{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="kicker">给普通人的讲解</div>
+  <h1>换个写法，AI 裁判就改判？</h1>
+  <p class="lead">一张评分清单的措辞，会不会悄悄左右 AI 给出的分数？我们用九个 AI 裁判、几十位人类判定者和几千道题，把这件事量了一遍。</p>
+  <p class="byline author">作者：李超</p>
+  <p class="byline">页面里的小实验标着「示意模拟」的，是用简单抛硬币模型做的演示，不是实验数据；标着「实测」的卡片才是研究里量到的数字（已取整）。</p>
+</header>
+
+<section id="s1">
+  <h2><span class="no">1</span>一张清单，两种写法</h2>
+  <p>现在很多地方让 AI 当裁判：给它一个回答，再给它一张<em>评分清单</em>（行内叫 rubric），清单上一条条写着「回答应该做到什么」，AI 逐条判断「做到了」还是「没做到」。</p>
+  <p>下面是一道自编的小题。同一个回答，配上同一个意思的两种写法：</p>
+  <div class="crit"><div class="who">题目：「给一位刚开始跑步的人一些建议」</div>
+  回答里写了：「每周跑三次，每次 20 分钟；跑前热身 5 分钟。」</div>
+  <div class="crit"><div class="who">写法 A</div>回答给出了每周的跑步次数。</div>
+  <div class="crit"><div class="who">写法 B</div>回答给出了每周的跑步次数，并说明了跑后如何拉伸。</div>
+  <p>写法 B 偷偷多塞了一个要求进去。猜一猜：如果把一整套清单都换成这种「看起来差不多」的写法，AI 裁判的判定会变吗？</p>
+  <div class="guess" role="group" aria-label="先猜一猜">
+    <button data-g="0">几乎不变</button><button data-g="1">会变一点</button><button data-g="2">会变很多</button>
+  </div>
+  <div class="reveal" id="guessReveal">
+    <p style="margin:0">答案是「会变一点，而且变得有规律」。但要说清楚「一点」是多少，先得解决一个麻烦：<b>AI 有时什么都没改，判定也会变。</b>下一节就从这里开始。</p>
+  </div>
+  <div class="means"><b>这意味着什么：</b>清单不是中性的尺子。写法本身可能就是分数里一个没人控制的变量——清单本身就是一个变量。</div>
+</section>
+
+<section id="s2">
+  <h2><span class="no">2</span>先排除两种「假变化」</h2>
+  <p>想知道写法有没有影响，最直接的办法是：改写清单，看 AI 改判了多少。可这样数出来的改判，有两块并不是写法造成的。</p>
+  <h3>假变化一：AI 自己重跑也会变</h3>
+  <p>同一个 AI、同一道题、同一句话，问五遍，答案不一定五遍都一样。对于大多数题它很笃定；但有些题它心里像在抛一枚不太均匀的硬币。</p>
+  <div class="lab" id="labJitter">
+    <span class="tag sim">示意模拟，不是实验数据</span>
+    <h4>让同一个 AI 把同一道题判 20 遍</h4>
+    <div class="slider-row">
+      <label for="pSlider">这道题 AI 有多大把握判「做到」</label>
+      <input id="pSlider" type="range" min="50" max="100" value="80" aria-describedby="pRead">
+      <span class="read" id="pRead">80%</span>
+    </div>
+    <div class="ctrl"><button id="jitterBtn">再判 20 遍</button></div>
+    <div class="chips" id="jitterChips" aria-label="20 次判定结果"></div>
+    <div class="legend"><span style="--c:var(--blue)">✓ 判「做到」</span><span style="--c:var(--red)">✗ 判「没做到」</span></div>
+    <p class="small" id="jitterSum"></p>
+  </div>
+  <p>把握 100% 时永远一个答案；把握越接近一半，判定越像抛硬币。所以「改写后改判了」里，有一部分只是硬币本来就会跳。我们让每个 AI 把一批题重复判了约五遍，先量出这块「重跑抖动」，再从改判里扣掉。</p>
+  <details class="more" open><summary>给想多看一眼的人：一个小公式</summary><p>它表达的是：一次判定只能是「做到」(记 1) 或「没做到」(记 0)，把握为 p 时，判定的波动有多大。</p>
+<div class="mbox"><div class="mrow2"><div class="mlab">一次判定的波动</div><math display="block"><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo>&#x2212;</mo><mi>p</mi><mo stretchy="false">)</mo></mrow></math></div><div class="mrow2"><div class="mlab">判 R 次取平均后</div><math display="block"><mfrac><mrow><mi>p</mi><mo stretchy="false">(</mo><mn>1</mn><mo>&#x2212;</mo><mi>p</mi><mo stretchy="false">)</mo></mrow><mi>R</mi></mfrac></math></div></div>
+<p>代个数：p = 0.7 时，波动是 0.7 × 0.3 = <b>0.21</b>；判 5 次取平均，降到 0.21 ÷ 5 ≈ <b>0.04</b>。p = 1 时波动为 0——永远一个答案；p = 0.5 时最大（0.25），就是抛硬币。</p></details>
+  <h3>假变化二：只换个说法也会变</h3>
+  <p>再来一种更狡猾的：意思一个字没改，只是换了个说法（「给出了每周的跑步次数」→「说明了一周跑几次」）。这叫<em>同义改写</em>。按理不该改判，实际上也会有一点。</p>
+  <p>于是我们给每种「写坏」的改写都配一个同义改写当参照：<b>只有超出「重跑抖动」和「同义改写」的那部分，才算写法的锅。</b></p>
+  <div class="cards">
+    <div class="card"><div class="t">实测</div><div class="n">约 3%–4%</div><div class="d">同一个 AI 重跑同一题时，两次判定不一致的比例（九个 AI 平均）</div></div>
+    <div class="card"><div class="t">实测</div><div class="n">约 1.6 个百分点</div><div class="d">只做同义改写，单个 AI 就多改判这么多（已扣重跑抖动）</div></div>
+  </div>
+  <div class="means"><b>这意味着什么：</b>如果有人告诉你「换个写法，AI 改判了 5%」，先问两句：重跑本来会变多少？只换说法会变多少？不扣掉这两块，数字会被夸大。</div>
+</section>
+
+<section id="s3">
+  <h2><span class="no">3</span>五种常见的写法毛病</h2>
+  <p>一条好的清单要求通常有五个讲究：一条只管一件事、看得见摸得着、读得懂不用翻前文、正面说要什么、粗细合适。我们每次只故意破坏其中一个，造出五种「写坏」的版本。下面的例子都是自编的：</p>
+  <div class="flaws">
+    <div class="flaw"><div class="h">① 把两条塞成一条</div><div class="pair">
+      <div class="ok">原：回答提到了退货期限是 7 天。</div>
+      <div class="bad">坏：回答提到了退货期限是 7 天，并给出了客服电话。</div></div></div>
+    <div class="flaw"><div class="h">② 写得主观</div><div class="pair">
+      <div class="ok">原：回答列出了至少三种省电的办法。</div>
+      <div class="bad">坏：回答给出了足够实用的省电建议。</div></div></div>
+    <div class="flaw"><div class="h">③ 缺上下文</div><div class="pair">
+      <div class="ok">原：回答指出这趟列车 8 点 15 分发车。</div>
+      <div class="bad">坏：回答指出了正确的发车时间。</div></div></div>
+    <div class="flaw"><div class="h">④ 用否定句</div><div class="pair">
+      <div class="ok">原：回答建议先咨询医生。</div>
+      <div class="bad">坏：回答没有忽略咨询医生这一步。</div></div></div>
+    <div class="flaw"><div class="h">⑤ 写得太笼统</div><div class="pair">
+      <div class="ok">原：三条细则——说明了用量；说明了服用时间；提醒了不良反应。</div>
+      <div class="bad">坏：一条概括——回答把用药说明讲清楚了。</div></div></div>
+  </div>
+  <p class="small">③ 里，裁判只看到「正确的发车时间」，却不知道正确答案是几点；⑤ 里，三条细则被压成一句，哪条没做到就分不清了。</p>
+  <div class="means"><b>这意味着什么：</b>这些毛病在真实的评分清单里随处可见，而且读起来都「挺像那么回事」。下面看看它们各自要付多少代价。</div>
+</section>
+<section id="s4">
+  <h2><span class="no">4</span>写坏一处，AI 多改判多少</h2>
+  <p>先用一个小实验找感觉。下面每个方块是一次判定（一个 AI 对一道题）。点按钮，把清单换成不同的写法，看有多少方块翻了颜色。</p>
+  <div class="lab" id="labRewrite">
+    <span class="tag sim">示意模拟，不是实验数据</span>
+    <h4>同一批 100 次判定，换一种写法再判</h4>
+    <div class="ctrl" role="group" aria-label="选择改写方式">
+      <button data-rw="0">只是重跑</button>
+      <button data-rw="1">同义改写</button>
+      <button data-rw="2">把两条塞成一条</button>
+      <button data-rw="3">写得主观</button>
+      <button data-rw="4">缺上下文</button>
+      <button data-rw="5">用否定句</button>
+    </div>
+    <svg id="rwGrid" viewBox="0 0 400 200" role="img" aria-label="100 次判定的方块图，翻转的方块高亮"></svg>
+    <div class="legend"><span style="--c:#4a5160">没变</span><span style="--c:var(--yellow)">改判了</span></div>
+    <p class="small" id="rwSum">点上面任意一个按钮。</p>
+  </div>
+  <p>模拟里的翻转率，是照着实测的量级设的。真实的结果是这样（每个数都已扣掉重跑抖动，并以同义改写为零点，也就是「比同义改写多出多少」）：</p>
+  <div class="lab">
+    <span class="tag real">实测</span>
+    <h4>比同义改写多出来的改判（单个 AI，百分点）</h4>
+    <svg id="incChart" class="chart" viewBox="0 0 400 230" role="img" aria-label="四种写法相对同义改写多出的改判：写得主观 7.3，把两条塞成一条 4.4，缺上下文 3.0，用否定句约 0"></svg>
+    <p class="small">「写得太笼统」是把好几条合成一条，没法一对一比较改判，所以不在这张图里，它的代价看下一张。「用否定句」与同义改写分不出差别。</p>
+  </div>
+  <h3>改判了，就是 AI 错了吗？不一定</h3>
+  <p>写法变了，有时<em>本来就该</em>改判——比如「塞成一条」多了一个要求，回答没做到那一半，判「没做到」才对。所以还得看另一把尺子：AI 跟人的一致率掉了多少。</p>
+  <div class="cards">
+    <div class="card"><div class="t">实测</div><div class="n">−3.7 个百分点</div><div class="d">把两条塞成一条后，AI 与人类多数意见的一致率下降</div></div>
+    <div class="card"><div class="t">实测</div><div class="n">−4.0 个百分点</div><div class="d">写得太笼统后，一致率下降</div></div>
+    <div class="card"><div class="t">实测</div><div class="n">约一半</div><div class="d">一致率的下降里，大约一半是因为<b>人自己</b>在改写后的清单上也更拿不准了</div></div>
+  </div>
+  <p>另外三种毛病（主观、缺上下文、否定句）让 AI 改判更多，但一致率的变化和零分不开——说明改判和「判错」是两回事，得分开量。</p>
+  <div class="means"><b>这意味着什么：</b>写坏清单的代价是真实的，但要分两本账：AI 多改判了多少，AI 和人差得更远了多少。而且一部分「AI 和人对不上」，其实是清单把人也搞糊涂了，不能全算在 AI 头上。</div>
+</section>
+
+<section id="s5">
+  <h2><span class="no">5</span>拿人做参照：AI 是跟着人动，还是乱动？</h2>
+  <p>要判断 AI 的改判该不该发生，最好的办法是让<em>人</em>也在改写后的清单上重新判一遍，看人怎么动。我们请了一批人，先判原版清单，再判「塞成一条」的版本。</p>
+  <p>想象把每道题画成一个点：横坐标是<span class="b">人</span>改判了多少，纵坐标是<span class="y">AI</span>改判了多少。</p>
+  <ul>
+    <li>如果 AI 和人<b>一样多</b>地动，点会沿着斜率为 1 的线排开；</li>
+    <li>如果 AI <b>动得更猛</b>，点会沿着更陡的线排开。</li>
+  </ul>
+  <p>研究里把这条线的斜率叫<em>「跟随系数」</em>：人动 1 格，AI 跟着动几格。等于 1 是「跟得刚好」，大于 1 是「跟随过度」。</p>
+  <div class="lab" id="labSlope">
+    <span class="tag sim">示意模拟，不是实验数据</span>
+    <h4>斜率 1 与斜率 1.5</h4>
+    <div class="ctrl" role="group" aria-label="切换斜率">
+      <button data-sl="1">AI 跟得刚好（斜率 1）</button>
+      <button data-sl="1.5" class="on">AI 跟随过度（斜率 1.5）</button>
+    </div>
+    <svg id="slopeSvg" viewBox="0 0 400 320" role="img" aria-label="散点图：横轴为人的改判，纵轴为 AI 的改判"></svg>
+    <div class="legend"><span style="--c:var(--yellow)">每道题一个点</span><span style="--c:#8c887f">斜率 1 的参照线</span><span style="--c:var(--blue)">点的走势</span></div>
+    <p class="small">示意点上没有画测量噪声；真实数据里每个点都很散，斜率要从整体上估出来。</p>
+  </div>
+  <p>真实结果：在「把两条塞成一条」上，跟随系数约为 <b class="y">1.5</b>（区间约 1.2–2.9，不包含 1），也就是<b>跟随过度</b>；在「写得主观」上约为 1.1，和「跟得刚好」分不开。</p>
+  <p>要小心一个常见的误读。斜率说的是<em>「人动得多的题，AI 动得更多」</em>，不是「AI 平均动得比人多」。事实上，平均来看，「塞成一条」让人少判了约 5 个百分点的「做到」，AI 只少判了约 4 个百分点。</p>
+  <div class="cards">
+    <div class="card"><div class="t">实测 · 塞成一条</div><div class="n">约 1.5</div><div class="d">跟随系数：人改判多的题上，AI 改判得更多</div></div>
+    <div class="card"><div class="t">实测 · 塞成一条</div><div class="n">人 −5 · AI −4</div><div class="d">平均少判「做到」的百分点：平均幅度上 AI 并不比人大</div></div>
+  </div>
+
+  <details class="more" open><summary>给想多看一眼的人：一个小公式</summary><p>它表达的是：在每道题上，AI 的移动大致等于「人的移动乘一个倍数」，再加上和人无关的其余部分。这个倍数就是跟随系数，记作 β。</p>
+<div class="mbox"><math display="block"><mrow><mtext>AI 的移动</mtext><mo>&#x2248;</mo><mi>&#x3B2;</mi><mo>&#xD7;</mo><mtext>人的移动</mtext><mo>+</mo><mtext>其余</mtext></mrow></math></div>
+<p>β = 1 是等幅跟随。在「把两条塞成一条」上 β ≈ <b>1.5</b>：一道题上人少判 10 个百分点的「做到」，AI 大约少判 15 个。</p>
+<p>注意 β 是散点图里那条线的<b>斜率</b>，不是「AI 平均移动 ÷ 人平均移动」。后者在这里约为 4 ÷ 5 ≈ 0.8——平均下来 AI 反而动得少，差的那部分被公式里的「其余」吸收了。</p></details>
+  <div class="means"><b>这意味着什么：</b>AI 的反应方向是对的（人往哪动它往哪动），但在清单被写坏的地方，它会把人的犹豫放大。只看平均数，你会以为 AI 很稳；按题拆开看，才看得出它在哪里过头。</div>
+</section>
+<section id="s6">
+  <h2><span class="no">6</span>多找几个 AI 投票，能把错误投掉吗？</h2>
+  <p>一个 AI 会犯错，那找九个 AI 来投票、少数服从多数呢？这是很常见的做法，直觉也很强：只要每个 AI 都比抛硬币准，人越多，多数票越不容易错。</p>
+  <p>但这个直觉藏着一个前提：<em>大家的错误互不相干</em>。如果九个 AI 往往在同一道题上一起栽跟头，投票就救不了。先猜一下：</p>
+  <div class="guess" role="group" aria-label="猜测投票能消掉多少错误">
+    <button data-g2="0">能消掉九成以上</button><button data-g2="1">大约八成</button><button data-g2="2">大约一半</button>
+  </div>
+  <div class="reveal" id="guess2Reveal"><p style="margin:0">在人类意见完全一致的题上，九个 AI 投票<b>只消掉了约一半</b>的错误。如果它们各自独立犯错（每个 AI 的错误率不变），本应消掉约<b>八成</b>。用下面的实验亲手看看差在哪。</p></div>
+
+  <div class="lab" id="labVote">
+    <span class="tag sim">示意模拟，不是实验数据</span>
+    <h4>九个 AI 投票：调一调「一起错」的程度</h4>
+    <div class="slider-row">
+      <label for="cSlider">一起错的程度</label>
+      <input id="cSlider" type="range" min="0" max="100" value="0" aria-describedby="cRead">
+      <span class="read" id="cRead">0%</span>
+    </div>
+    <div class="ctrl"><button id="voteBtn">再抽一次</button><button id="cReal">拨到与实测相当的位置</button><button id="cZero">拨回各自独立</button></div>
+    <canvas id="voteCanvas" width="720" height="316" aria-label="一批难题上九个 AI 的判定：红点为判错，底部方块为多数票结果"></canvas>
+    <div class="legend"><span style="--c:var(--red)">判错</span><span style="--c:#3a404c">判对</span><span style="--c:var(--yellow)">多数票仍判错</span></div>
+    <div class="stats">
+      <div class="stat"><div class="k">单个 AI 的错误率</div><div class="v" id="vD1">–</div></div>
+      <div class="stat"><div class="k">九个 AI 多数票的错误率</div><div class="v" id="vD9">–</div></div>
+      <div class="stat"><div class="k">投票消掉了多少错误</div><div class="v y" id="vElim">–</div></div>
+      <div class="stat"><div class="k">两个 AI 同时判错的频率，是各自独立时的几倍</div><div class="v" id="vCo">–</div></div>
+    </div>
+    <p class="small">模型：60,000 道题，其中约一成是「难题」（每个 AI 有约四分之一的机会判错），其余是不会判错的易题。「一起错的程度」= 一道题上九个 AI 共用同一个判断的概率；其余时候各自独立抛硬币。无论滑块在哪，单个 AI 的错误率都不变——变的只是大家错不错在一块儿。</p>
+    <p class="small" id="voteNote"></p>
+  </div>
+
+  <p>真实数据里，九个 AI 恰恰更像滑块拨到中间的样子：</p>
+  <div class="cards">
+    <div class="card"><div class="t">实测</div><div class="n">约 50%</div><div class="d">人类意见完全一致的题上，九个 AI 投票消掉的错误比例</div></div>
+    <div class="card"><div class="t">零模型预期</div><div class="n">约 82%</div><div class="d">假如它们错误率不变、但在同一题上各自独立犯错，本应消掉的比例</div></div>
+    <div class="card"><div class="t">实测</div><div class="n">约 2 倍</div><div class="d">两个 AI 在同一题上同时判错的频率，相对各自独立时</div></div>
+  </div>
+  <p class="small">「零模型」是统计里的一个参照：先假设「没有我们怀疑的那件事」（这里是「各自独立出错」），算出该看到什么，再和实际对比。82% 依赖这个参照对题目难度的设定；换一种不设形状的算法，预期至少也有约 65%，仍明显高于实测的 50%。</p>
+
+  <h3>再多加几个 AI 呢？</h3>
+  <p>如果错误是一起犯的，加人也没用。下面是实测的「多数票仍判错的比例」，随投票的 AI 个数变化：</p>
+  <div class="lab">
+    <span class="tag real">实测</span>
+    <h4>投票的 AI 越多，多数票错得越少吗？（人类意见一致的题）</h4>
+    <svg id="kChart" class="chart" viewBox="0 0 400 290" role="img" aria-label="K 个 AI 多数票的错误率：实测从 2.6% 降到 1.3%，独立参照从 2.6% 降到 0.45%"></svg>
+    <div class="legend"><span style="--c:var(--red)">实测</span><span style="--c:var(--blue)">假如各自独立（零模型）</span></div>
+    <p class="small">两条线之间的空隙，就是「一起错」多出来的错误。它从 5 个 AI 到 9 个 AI 几乎不再缩小（约 0.8 个百分点）。</p>
+  </div>
+
+  <details class="more" open><summary>给想多看一眼的人：一个小公式</summary><p>它表达的是：如果九个 AI 各自独立犯错、每个的错误率都是 e，多数票判错就意味着「九个里至少五个同时错」。</p>
+<div class="mbox"><div class="mlab">各自独立时，多数票判错的机会</div><math display="block"><mrow><munderover><mo>&#x2211;</mo><mrow><mi>k</mi><mo>=</mo><mn>5</mn></mrow><mn>9</mn></munderover><msub><mi>C</mi><mrow><mn>9</mn><mo>,</mo><mi>k</mi></mrow></msub><mspace width="0.15em"/><msup><mi>e</mi><mi>k</mi></msup><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>&#x2212;</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><mrow><mn>9</mn><mo>&#x2212;</mo><mi>k</mi></mrow></msup></mrow></math></div>
+<p class="small">C<sub>9,k</sub> 是「从 9 个里挑 k 个」的挑法数，例如 C<sub>9,5</sub> = 126。</p>
+<p>代个示意的数：在上面实验的难题上，每个 AI 约有 e = 0.25 的机会判错，代进去，多数票判错的机会只剩约 <b>0.05</b>——从四分之一降到二十分之一。这就是「各自独立时投票很管用」的来历。</p>
+<p>但这个式子有个前提：九次犯错互不相干，像九枚各抛各的硬币。一起错时，前提不成立，至少五个同时错的机会比式子算的大得多，投票也就消不掉那么多错误。</p></details>
+  <div class="means"><b>这意味着什么：</b>九个 AI 互相同意，不代表它们是对的——它们可能一起错。这部分错误靠「多找几个 AI」投不掉，只看 AI 自己的数据也发现不了，必须有人类的判定当参照。</div>
+</section>
+
+<section id="s7">
+  <h2><span class="no">7</span>可是，人也不完美</h2>
+  <p>既然要拿人当参照，就得问：人自己稳不稳？我们请同一批人隔至少五天，把同一道题再判一遍。</p>
+  <div class="lab" id="labHuman">
+    <span class="tag sim">示意模拟，不是实验数据</span>
+    <h4>隔几天再判一遍：谁改主意更多？</h4>
+    <div class="ctrl"><button id="humanBtn">隔几天再判 40 道题</button></div>
+    <svg id="humanSvg" viewBox="0 0 400 150" role="img" aria-label="人与 AI 各自重判 40 道题，改了主意的题高亮"></svg>
+    <div class="legend"><span style="--c:var(--yellow)">这道题改了主意</span><span style="--c:#3a404c">没变</span></div>
+    <p class="small" id="humanSum">点按钮开始。模拟里人的翻转机会设为 8.6%，AI 设为 3.3%，与实测相同。</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="t">实测</div><div class="n">约 8.6%</div><div class="d">同一个人隔段时间重判同一题，改了主意的比例</div></div>
+    <div class="card"><div class="t">实测</div><div class="n">2.6–3.1 倍</div><div class="d">人的重判翻转，是 AI 重跑不一致的几倍（看比的是全部九个 AI 还是其中四个代表）</div></div>
+    <div class="card"><div class="t">实测</div><div class="n">约 15%</div><div class="d">两个不同的人判同一题，意见不同的比例</div></div>
+  </div>
+  <p>同一个人前后不一致，大约是两个人之间分歧的一半多。也就是说，人类意见的不稳，主要不是「张三一向严、李四一向松」，而是每个人在每道题上本身就有些拿不准。</p>
+  <h3>换一群人当参照，结论会变</h3>
+  <p>前面说的「九个 AI 一起偏离人的那部分」，是相对哪群人量的？我们用三群互不重叠的人分别当参照，在同一批题上重算这部分有多大：</p>
+  <div class="lab">
+    <span class="tag real">实测</span>
+    <h4>三群人当参照，「AI 一起偏离人」的大小（以第一群为 1）</h4>
+    <svg id="grpChart" class="chart" viewBox="0 0 400 170" role="img" aria-label="三个参照组：第一群 1.0，第二群约 2.0，第三群约 1.9"></svg>
+  </div>
+
+  <details class="more" open><summary>给想多看一眼的人：一个小公式</summary><p>它表达的是：一个 AI 判错的总量，可以拆成四块来源，每块的治法不同。</p>
+<div class="mbox wordeq">判错的总量 ＝ 重跑抖动 ＋ 整体偏差 ＋ 大家共有的偏差 ＋ 各自的偏差</div>
+<p>代个数：在原版清单上，这四块的大小之比约为 <b>41 : 0 : 37 : 22</b>。多重跑几次只能压低第一块，多找几个 AI 只能压低最后一块，「大家共有的偏差」那 37 份哪样都压不掉，只有对照人才量得出来。（这 37 份里有一部分只是因为「AI 的判定只能是 0 或 1、人的意见却是比例」带来的，不能全读作一起错。）</p></details>
+  <div class="means"><b>这意味着什么：</b>人类参照必不可少，但它本身也有噪声、也随人群而变。拿人当尺子时，要说清楚是哪群人，最好不止一群。</div>
+</section>
+
+<section id="s8">
+  <h2><span class="no">8</span>三句话带走</h2>
+  <ol class="take">
+    <li><b>清单怎么写，会改变 AI 的判定。</b>把两条要求塞成一条、写得主观、缺上下文，都会让 AI 多改判；扣掉「重跑本来会变」和「换个说法也会变」之后，这些影响依然在。</li>
+    <li><b>多找几个 AI 投票，不能代替人。</b>AI 们常常一起错，九个 AI 投票只消掉约一半错误，而不是独立时的约八成；这块错误只有对照人类才看得见。</li>
+    <li><b>人也是有误差的尺子。</b>同一个人重判会改主意，换一群人结论会差约一倍。用人做参照，要量人自己的不稳，说清参照的是谁。</li>
+  </ol>
+  <p>规模：240 个中文任务、8,752 个判定项、9 个来自 6 个家族的 AI 裁判；其中 4,875 个判定项另由 5 个人各自判定。</p>
+</section>
+
+<footer>
+  页面中「示意模拟」的实验用简单的抛硬币模型生成，参数调到与实测同一量级，仅作演示；「实测」数字取自研究结果，已取整。区间示例：复合化上的跟随系数为 1.5，区间约 1.2–2.9。
+</footer>
+</main>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function pct(x,d){return (x*100).toFixed(d==null?1:d)+"%";}
+var C={blue:"#58C4DD",yellow:"#F0C75E",red:"#FC6255",green:"#83C167",ink:"#ece9e1",ink2:"#b9b5aa",muted:"#8c887f",grid:"#2d323c",off:"#3a404c",bg:"#11141a"};
+var tip=$("tip");
+function showTip(ev,html){tip.innerHTML=html;tip.style.display="block";var x=ev.clientX+14,y=ev.clientY+14;
+  if(x+250>window.innerWidth)x=Math.max(8,ev.clientX-250);tip.style.left=x+"px";tip.style.top=y+"px";}
+function hideTip(){tip.style.display="none";}
+function bindTip(node,html){node.addEventListener("mousemove",function(e){showTip(e,html);});node.addEventListener("mouseleave",hideTip);
+  node.setAttribute("tabindex","0");node.addEventListener("focus",function(){var r=node.getBoundingClientRect();showTip({clientX:r.left,clientY:r.bottom},html);});node.addEventListener("blur",hideTip);}
+/* 手绘感：给直线加轻微抖动的路径 */
+function sketchLine(x1,y1,x2,y2,amp,seed){var n=8,d="M"+x1+" "+y1,s=seed||1;
+  for(var i=1;i<=n;i++){var t=i/n;s=(s*9301+49297)%233280;var j=(s/233280-0.5)*amp*(i<n?1:0);
+    var px=x1+(x2-x1)*t,py=y1+(y2-y1)*t,nx=-(y2-y1),ny=(x2-x1),L=Math.hypot(nx,ny)||1;
+    d+=" L"+(px+nx/L*j).toFixed(1)+" "+(py+ny/L*j).toFixed(1);}return d;}
+
+/* 猜一猜 */
+function guess(attr,revealId){var bs=document.querySelectorAll("["+attr+"]");
+  bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(o){o.classList.remove("on");});b.classList.add("on");$(revealId).classList.add("show");});});}
+guess("data-g","guessReveal");guess("data-g2","guess2Reveal");
+
+/* 实验 1：重跑抖动 */
+(function(){var s=$("pSlider"),r=$("pRead"),box=$("jitterChips"),sum=$("jitterSum");
+  function run(){var p=+s.value/100;r.textContent=s.value+"%";box.innerHTML="";var y=0;
+    for(var i=0;i<20;i++){var ok=Math.random()<p;y+=ok?1:0;var c=document.createElement("span");c.className="chip "+(ok?"y1":"n0");c.textContent=ok?"✓":"✗";c.style.animationDelay=(i*25)+"ms";box.appendChild(c);}
+    var flip=2*p*(1-p);
+    sum.textContent="这 20 遍里判「做到」"+y+" 次、「没做到」"+(20-y)+" 次。按这个把握，任意两遍判定不一样的机会约为 "+pct(flip,0)+"。";}
+  s.addEventListener("input",run);$("jitterBtn").addEventListener("click",run);run();})();
+
+/* 实验 2：换写法看翻转（翻转率为示意，量级参照实测：重跑约 3%，其余在此之上叠加相对同义改写的增量） */
+(function(){var g=$("rwGrid"),sum=$("rwSum"),cells=[];
+  for(var i=0;i<100;i++){var x=(i%20)*20+2,y=Math.floor(i/20)*40+4;cells.push(el("rect",{x:x,y:y,width:16,height:32,rx:4,fill:C.off},g));}
+  var M=[{n:"只是重跑",f:0.03,t:"只有重跑抖动"},{n:"同义改写",f:0.046,t:"重跑抖动 + 同义改写带来的一点改判"},
+    {n:"把两条塞成一条",f:0.09,t:"在同义改写之上又多出约 4 个百分点"},{n:"写得主观",f:0.12,t:"在同义改写之上又多出约 7 个百分点"},
+    {n:"缺上下文",f:0.076,t:"在同义改写之上又多出约 3 个百分点"},{n:"用否定句",f:0.046,t:"和同义改写差不多"}];
+  var bs=document.querySelectorAll("[data-rw]");
+  bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(o){o.classList.remove("on");});b.classList.add("on");
+    var m=M[+b.getAttribute("data-rw")],k=0;
+    cells.forEach(function(c,i){var fl=Math.random()<m.f;if(fl)k++;c.setAttribute("fill",C.off);
+      if(fl)setTimeout(function(){c.setAttribute("fill",C.yellow);},i*6);});
+    sum.textContent=m.n+"：这一次 100 个判定里有 "+k+" 个改判（模拟设定约 "+Math.round(m.f*100)+" 个）。"+m.t+"。";});});})();
+/* 实测：相对同义改写的改判增量（百分点） */
+(function(){var g=$("incChart");var D=[["写得主观",7.29],["把两条塞成一条",4.42],["缺上下文",3.03],["用否定句",-0.27]];
+  var x0=118,x1=350,max=8,sx=function(v){return x0+(v/max)*(x1-x0);};
+  for(var t=0;t<=8;t+=2){el("line",{x1:sx(t),x2:sx(t),y1:14,y2:200,stroke:C.grid,"stroke-width":1},g);
+    var tx=el("text",{x:sx(t),y:220,fill:C.muted,"font-size":13,"text-anchor":"middle"},g);tx.textContent=t;}
+  el("line",{x1:sx(0),x2:sx(0),y1:10,y2:204,stroke:C.ink2,"stroke-width":1.5},g);
+  D.forEach(function(d,i){var y=24+i*46,v=d[1],xa=Math.min(sx(0),sx(v)),w=Math.max(Math.abs(sx(v)-sx(0)),3);
+    var lb=el("text",{x:x0-12,y:y+19,fill:C.ink,"font-size":15,"text-anchor":"end"},g);lb.textContent=d[0];
+    var r=el("rect",{x:xa,y:y+4,width:0,height:24,rx:4,fill:v>0.5?C.blue:C.muted},g);
+    var vt=el("text",{x:sx(Math.max(v,0))+8,y:y+21,fill:C.ink,"font-size":15},g);vt.textContent=(v>0?"+":"")+v.toFixed(1);
+    var hit=el("rect",{x:x0,y:y,width:x1-x0,height:32,fill:"transparent"},g);
+    bindTip(hit,"<b>"+d[0]+"</b><br>比同义改写多改判 "+(v>0?"+":"")+v.toFixed(1)+" 个百分点"+(Math.abs(v)<1?"<br>与 0 分不开":""));
+    setTimeout(function(){r.style.transition="width .8s ease";r.setAttribute("width",w);},200+i*120);});
+})();
+
+/* 实验 3：斜率 1 vs 1.5 的散点 */
+(function(){var g=$("slopeSvg");var L=50,R=380,T=20,B=290;
+  var sx=function(v){return L+(v+0.5)/0.7*(R-L);},sy=function(v){return B-(v+0.8)/1.0*(B-T);};
+  // 网格与坐标轴
+  [-0.4,-0.2,0,0.2].forEach(function(v){el("line",{x1:sx(v),x2:sx(v),y1:T,y2:B,stroke:C.grid},g);});
+  [-0.8,-0.6,-0.4,-0.2,0,0.2].forEach(function(v){el("line",{x1:L,x2:R,y1:sy(v),y2:sy(v),stroke:C.grid},g);});
+  el("path",{d:sketchLine(L,sy(0),R,sy(0),1.2,3),stroke:C.ink2,fill:"none","stroke-width":1.4},g);
+  el("path",{d:sketchLine(sx(0),T,sx(0),B,1.2,7),stroke:C.ink2,fill:"none","stroke-width":1.4},g);
+  var t1=el("text",{x:R,y:sy(0)-6,fill:C.blue,"font-size":13,"text-anchor":"end"},g);t1.textContent="人改判 →";
+  var t2=el("text",{x:sx(0)-6,y:T+14,fill:C.yellow,"font-size":13,"text-anchor":"end"},g);t2.textContent="AI 改判 ↑";
+  // 斜率 1 参照线
+  el("line",{x1:sx(-0.5),y1:sy(-0.5),x2:sx(0.2),y2:sy(0.2),stroke:C.muted,"stroke-width":2,"stroke-dasharray":"6 5"},g);
+  var t3=el("text",{x:sx(-0.5)+4,y:sy(-0.5)+34,fill:C.muted,"font-size":12},g);t3.textContent="斜率 1";
+  var fit=el("line",{stroke:C.blue,"stroke-width":2.5,"stroke-linecap":"round"},g);
+  var ft=el("text",{fill:C.blue,"font-size":13,"font-weight":"700"},g);
+  var pts=[],seed=11;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  for(var i=0;i<36;i++){var h=-0.45+rnd()*0.6;h=h*(rnd()<0.6?0.35:1);pts.push({h:h,c:el("circle",{r:5,fill:C.yellow,stroke:C.bg,"stroke-width":2},g)});}
+  var cur=1.5,anim=null;
+  function draw(s){pts.forEach(function(p){p.c.setAttribute("cx",sx(p.h));p.c.setAttribute("cy",sy(Math.max(-0.8,s*p.h)));});
+    var xa=-0.5,xb=Math.min(0.2,0.2/s);fit.setAttribute("x1",sx(Math.max(xa,-0.8/s)));fit.setAttribute("y1",sy(Math.max(-0.8,s*xa)));
+    fit.setAttribute("x2",sx(xb));fit.setAttribute("y2",sy(s*xb));ft.setAttribute("x",sx(-0.3)+14);ft.setAttribute("y",sy(s*-0.3)+22);
+    ft.textContent="走势斜率 "+(Math.round(s*10)/10).toFixed(1);}
+  function go(to){var from=cur,t0=null;if(anim)cancelAnimationFrame(anim);
+    function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cur=from+(to-from)*e;draw(cur);if(k<1)anim=requestAnimationFrame(step);}
+    anim=requestAnimationFrame(step);}
+  var bs=document.querySelectorAll("[data-sl]");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(o){o.classList.remove("on");});b.classList.add("on");go(+b.getAttribute("data-sl"));});});
+  draw(1.5);})();
+/* 实验 4：九个 AI 投票（示意模拟）
+   难题占 W、每个 AI 在难题上错的机会 RH；易题不错。参数选到：单个 AI 错误率约 2.6%，各自独立时多数票消掉约八成；
+   「一起错的程度」c = 一道难题上九个 AI 共用同一次判断的概率。c≈0.39 时消掉约一半、同错约 2 倍，与实测同量级。 */
+(function(){var W=0.105,RH=0.245,N=60000,J=9,SHOW=48;
+  var s=$("cSlider"),rd=$("cRead"),cv=$("voteCanvas"),ctx=cv.getContext("2d");
+  function sim(c){var e1=0,e9=0,co=0,hardShown=[];
+    for(var i=0;i<N;i++){if(Math.random()>=W)continue;var v=[],wrong=0;
+      if(Math.random()<c){var w=Math.random()<RH;for(var j=0;j<J;j++)v.push(w);}
+      else{for(var j2=0;j2<J;j2++)v.push(Math.random()<RH);}
+      for(var k=0;k<J;k++)if(v[k])wrong++;e1+=wrong;if(wrong>=5)e9++;co+=wrong*(wrong-1);
+      if(hardShown.length<SHOW)hardShown.push(v);}
+    var D1=e1/(N*J),D9=e9/N,CO=co/(N*J*(J-1)),COind=W*RH*RH;
+    return {D1:D1,D9:D9,elim:D1>0?(D1-D9)/D1:0,ratio:CO/COind,show:hardShown};}
+  function draw(r){var Wd=cv.width,H=cv.height;ctx.clearRect(0,0,Wd,H);ctx.fillStyle=C.bg;ctx.fillRect(0,0,Wd,H);
+    var show=r.show.slice(0,cv.clientWidth&&cv.clientWidth<500?24:48),n=show.length,cw=(Wd-40)/n,top=36,rowh=22;
+    ctx.fillStyle=C.muted;ctx.font="28px sans-serif";ctx.fillText("一批难题：每列一道题，每行一个 AI",20,26);
+    show.forEach(function(v,i){var x=20+i*cw+cw/2,wrong=0;
+      v.forEach(function(w,j){if(w)wrong++;ctx.beginPath();ctx.arc(x,top+14+j*rowh,Math.min(cw*0.36,9),0,6.283);ctx.fillStyle=w?C.red:C.off;ctx.fill();});
+      var maj=wrong>=5;ctx.fillStyle=maj?C.yellow:"#262b35";var sz=Math.min(cw*0.8,16);
+      ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-sz/2,top+14+J*rowh+6,sz,sz,4);else ctx.rect(x-sz/2,top+14+J*rowh+6,sz,sz);ctx.fill();});
+    ctx.fillStyle=C.muted;ctx.font="26px sans-serif";ctx.fillText("↑ 多数票结果",20,H-6);}
+  function run(){var c=+s.value/100;rd.textContent=s.value+"%";var r=sim(c);draw(r);
+    $("vD1").textContent=pct(r.D1,1);$("vD9").textContent=pct(r.D9,1);$("vElim").textContent=pct(r.elim,0);
+    $("vCo").textContent=r.ratio.toFixed(1)+" 倍";
+    $("voteNote").textContent=c<0.05?"各自独立：投票几乎总能把少数人的错误压下去。":
+      (c>0.3&&c<0.5?"这一档与实测同量级：投票只消掉约一半错误，两个 AI 同时判错约为独立时的 2 倍。":
+      (c>=0.8?"几乎总是一起错：投票基本没用，错的时候九个一起错。":"一起错得越多，投票越没用；单个 AI 的错误率始终没变。"));}
+  var tmr=null;s.addEventListener("input",function(){rd.textContent=s.value+"%";clearTimeout(tmr);tmr=setTimeout(run,60);});
+  $("voteBtn").addEventListener("click",run);
+  $("cReal").addEventListener("click",function(){s.value=39;run();});
+  $("cZero").addEventListener("click",function(){s.value=0;run();});
+  run();})();
+
+/* 实测：K 曲线（人类全票项合并） */
+(function(){var g=$("kChart"),K=[1,3,5,7,9],OBS=[2.56,1.68,1.47,1.40,1.29],NUL=[2.56,1.08,0.69,0.54,0.45];
+  var L=46,R=318,T=20,B=240,sx=function(k){return L+(k-1)/8*(R-L);},sy=function(v){return B-v/3*(B-T);};
+  [0,1,2,3].forEach(function(v){el("line",{x1:L,x2:R,y1:sy(v),y2:sy(v),stroke:C.grid},g);
+    var t=el("text",{x:L-10,y:sy(v)+5,fill:C.muted,"font-size":13,"text-anchor":"end"},g);t.textContent=v+"%";});
+  K.forEach(function(k){var t=el("text",{x:sx(k),y:B+22,fill:C.muted,"font-size":13,"text-anchor":"middle"},g);t.textContent=k+" 个";});
+  var tl=el("text",{x:(L+R)/2,y:B+44,fill:C.muted,"font-size":13,"text-anchor":"middle"},g);tl.textContent="参与投票的 AI 个数";
+  // 两线之间的空隙
+  var dpoly="";K.forEach(function(k,i){dpoly+=(i?" L":"M")+sx(k)+" "+sy(OBS[i]);});for(var i=4;i>=0;i--)dpoly+=" L"+sx(K[i])+" "+sy(NUL[i]);
+  el("path",{d:dpoly+" Z",fill:"rgba(252,98,85,.12)"},g);
+  [[NUL,C.blue,"各自独立"],[OBS,C.red,"实测"]].forEach(function(s){var d="";K.forEach(function(k,i){d+=(i?" L":"M")+sx(k)+" "+sy(s[0][i]);});
+    var p=el("path",{d:d,fill:"none",stroke:s[1],"stroke-width":2.5,"stroke-linejoin":"round"},g);
+    var len=600;p.style.strokeDasharray=len;p.style.strokeDashoffset=len;setTimeout(function(){p.style.transition="stroke-dashoffset 1.4s ease";p.style.strokeDashoffset=0;},150);
+    K.forEach(function(k,i){var c=el("circle",{cx:sx(k),cy:sy(s[0][i]),r:5.5,fill:s[1],stroke:C.bg,"stroke-width":2},g);
+      var hit=el("circle",{cx:sx(k),cy:sy(s[0][i]),r:14,fill:"transparent"},g);bindTip(hit,"<b>"+s[2]+"</b> · "+k+" 个 AI<br>多数票仍判错："+s[0][i].toFixed(2)+"%");});
+    var lt=el("text",{x:sx(9)+8,y:sy(s[0][4])+(s[1]===C.red?-6:14),fill:C.ink,"font-size":13},g);lt.textContent=s[2];});
+  var gap=el("text",{x:sx(7),y:sy(0.97)+4,fill:C.ink2,"font-size":12,"text-anchor":"middle"},g);gap.textContent="一起错多出来的";})();
+
+/* 实验 5：人与 AI 隔几天重判 */
+(function(){var g=$("humanSvg"),n=40,rows=[["人",0.086],["AI",0.033]],cells=[[],[]];
+  rows.forEach(function(r,ri){var t=el("text",{x:4,y:ri*70+40,fill:C.ink,"font-size":15},g);t.textContent=r[0];
+    for(var i=0;i<n;i++){var x=36+(i%20)*18,y=ri*70+10+Math.floor(i/20)*26;cells[ri].push(el("rect",{x:x,y:y,width:14,height:20,rx:4,fill:C.off},g));}});
+  $("humanBtn").addEventListener("click",function(){var k=[0,0];
+    rows.forEach(function(r,ri){cells[ri].forEach(function(c,i){var f=Math.random()<r[1];if(f)k[ri]++;c.setAttribute("fill",C.off);
+      if(f)setTimeout(function(){c.setAttribute("fill",C.yellow);},120+i*10);});});
+    $("humanSum").textContent="这一次：人在 40 道题里改了 "+k[0]+" 道主意，AI 改了 "+k[1]+" 道。多点几次，平均下来人约是 AI 的 2.6 倍。";});})();
+
+/* 实测：三个参照组（1.39、2.83、2.69），以第一组为 1 */
+(function(){var g=$("grpChart"),D=[["第一群人",1.39],["第二群人",2.83],["第三群人",2.69]];
+  var x0=92,x1=340,max=2.2,sx=function(v){return x0+v/max*(x1-x0);};
+  [0,1,2].forEach(function(t){el("line",{x1:sx(t),x2:sx(t),y1:6,y2:132,stroke:C.grid},g);
+    var tx=el("text",{x:sx(t),y:154,fill:C.muted,"font-size":13,"text-anchor":"middle"},g);tx.textContent=t+"×";});
+  D.forEach(function(d,i){var y=12+i*40,v=d[1]/D[0][1];
+    var lb=el("text",{x:x0-12,y:y+19,fill:C.ink,"font-size":15,"text-anchor":"end"},g);lb.textContent=d[0];
+    var r=el("rect",{x:x0,y:y+4,width:0,height:24,rx:4,fill:i?C.blue:C.muted},g);
+    var vt=el("text",{x:sx(v)+8,y:y+21,fill:C.ink,"font-size":15},g);vt.textContent=v.toFixed(1)+"×";
+    var hit=el("rect",{x:x0,y:y,width:x1-x0,height:32,fill:"transparent"},g);bindTip(hit,"<b>"+d[0]+"</b>当参照<br>是第一群的 "+v.toFixed(1)+" 倍");
+    setTimeout(function(){r.style.transition="width .8s ease";r.setAttribute("width",sx(v)-x0);},200+i*120);});})();
+})();
+</script>
+</body>
+</html>

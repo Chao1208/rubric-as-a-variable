@@ -1,0 +1,544 @@
+{
+ "meta": {
+  "script": "experiments/analysis/94_fidelity.py",
+  "section": "§3.4 保真",
+  "panel": "v1.2",
+  "models": [
+   "claude-opus-5",
+   "claude-haiku-4-5-20251001",
+   "gpt-5.5",
+   "gpt-6-astra",
+   "doubao-seed-2-1-pro-260628",
+   "DeepSeek-V4-Pro",
+   "DeepSeek-V4-Flash",
+   "GLM-5.2",
+   "Grok-4.6"
+  ],
+  "waves": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "boot": 2000,
+  "seed": 20261009,
+  "cluster": "task",
+  "judge_arm": "stability_t0",
+  "judge_coverage": {
+   "claude-opus-5": 4745,
+   "claude-haiku-4-5-20251001": 4745,
+   "gpt-5.5": 4745,
+   "gpt-6-astra": 4745,
+   "doubao-seed-2-1-pro-260628": 4745,
+   "DeepSeek-V4-Pro": 4745,
+   "DeepSeek-V4-Flash": 4745,
+   "GLM-5.2": 4745,
+   "Grok-4.6": 4745
+  },
+  "generated_at": "2026-10-21 17:31",
+  "modes": [
+   "pooled",
+   "unpooled"
+  ],
+  "primary_mode": "unpooled",
+  "revised": "2026-10-13 develop agent（D3 口径修正）：噪声主口径改 unpooled；β 区间改报 Frisch / Fieller；加合并前提检验与一致性量。2026-10-14 develop agent（F3.4 评审修正）：加 frisch_lo_all/frisch_hi_all/cov_all（全部单元）、fieller_sign（Fieller ∩ C 的符号）、beta_pooled（旧顶层 beta 的语义）；顶层 beta 不可识别时为 null",
+  "key_semantics": "顶层 beta：2026-10-13 前为 pooled 口径的 β̂；2026-10-13 起为主口径（unpooled）β̂，且 2026-10-14 起不可识别时为 null（防误引）；旧语义见 beta_pooled。frisch_lo|<mode>/frisch_hi|<mode> 是该口径入选单元上的区间（unpooled = n_u ≥ 2）；frisch_lo_all/frisch_hi_all 是全部单元上的区间（主读）。",
+  "note": "δ_H 为同人配对（Mk − 该人 gold 均值）；δ_H 噪声两种口径都算（by_mode）：unpooled = ss_u/(df_u·n_u)（主口径，只用 n_u ≥ 2 的单元）、pooled = s²_pool/n_u（旧口径，前提 σ²_d 与 n_u 无关，见 pool_gap）；每次 bootstrap 重估；σ²_w（S_a–S_b）只作重测地板；分母 CI 下限 ≤ 0 记不可识别。**ci['beta|<mode>'] 是在分母 > 0 的重抽上取的条件百分位区间，不是有效 CI**（命题 3(d)，Gleser–Hwang 1987），只为留档；区间一律读 Frisch（frisch_lo/frisch_hi 的外端点）或 fieller。identifiable_by_mode 为 false 时 beta 的点估计（含顶层 beta）不得引用。依据 F3.4 技术版 2026-10-12-F3.4-四层分解可识别性-技术版.html"
+ },
+ "by_mut": {
+  "M1": {
+   "n_unit": 239,
+   "n_unit_df": 239,
+   "sigma2_pool": 0.09774176408076513,
+   "sigma2_w": 0.04170212765957447,
+   "mean_dh": -0.05230125523012552,
+   "mean_dj": -0.03895862389586238,
+   "beta_naive": 0.6285014483859377,
+   "pool_gap": {
+    "n_one": 0,
+    "n_two": 239,
+    "s2pool_n2": NaN,
+    "tau2_n2": NaN,
+    "s2d_n1": NaN,
+    "gap": NaN,
+    "mean_gap": NaN
+   },
+   "by_mode": {
+    "pooled": {
+     "n_unit": 239,
+     "sigma2_h": 0.01985507383314288,
+     "denom": 0.014735196375358927,
+     "cov": 0.021740034926104334,
+     "var_h": 0.034590270208501805,
+     "vj": 0.04112413786218037,
+     "cons": 0.003242454079528634,
+     "beta": 1.4753814182252307,
+     "frisch_lo": 0.6285014483859377,
+     "frisch_hi": 1.8916316372979043,
+     "omega_mean": 0.03820567622051998,
+     "omega_excess_var": 0.009049294300638513
+    },
+    "unpooled": {
+     "n_unit": 239,
+     "sigma2_h": 0.02040969316596932,
+     "denom": 0.014180577042532484,
+     "cov": 0.021740034926104334,
+     "var_h": 0.034590270208501805,
+     "vj": 0.04112413786218037,
+     "cons": 0.0026878347467021915,
+     "beta": 1.533085350539573,
+     "frisch_lo": 0.6285014483859377,
+     "frisch_hi": 1.8916316372979043,
+     "omega_mean": 0.04122366431227427,
+     "omega_excess_var": 0.007794808796751165
+    }
+   },
+   "frisch_lo_all": 0.6285014483859377,
+   "frisch_hi_all": 1.8916316372979043,
+   "cov_all": 0.021740034926104334,
+   "beta": 1.533085350539573,
+   "denom": 0.014180577042532484,
+   "sigma2_h": 0.02040969316596932,
+   "omega_mean": 0.04122366431227427,
+   "omega_excess_var": 0.007794808796751165,
+   "beta_pooled": 1.4753814182252307,
+   "ci": {
+    "mean_dh": [
+     -0.0778392757595466,
+     -0.028471623563218394
+    ],
+    "mean_dh_n_undefined": 0,
+    "mean_dj": [
+     -0.06666912487708948,
+     -0.013899255250515196
+    ],
+    "mean_dj_n_undefined": 0,
+    "sigma2_pool": [
+     0.08066029845975892,
+     0.11581206909921857
+    ],
+    "sigma2_pool_n_undefined": 0,
+    "sigma2_w": [
+     0.03270203119114896,
+     0.05056315773856622
+    ],
+    "sigma2_w_n_undefined": 0,
+    "beta_naive": [
+     0.38977825256404086,
+     0.7831254414716435
+    ],
+    "beta_naive_n_undefined": 0,
+    "pool_gap": [
+     null,
+     null
+    ],
+    "pool_gap_n_undefined": 2000,
+    "pool_mean_gap": [
+     null,
+     null
+    ],
+    "pool_mean_gap_n_undefined": 2000,
+    "pool_s2pool_n2": [
+     null,
+     null
+    ],
+    "pool_s2pool_n2_n_undefined": 2000,
+    "pool_s2d_n1": [
+     null,
+     null
+    ],
+    "pool_s2d_n1_n_undefined": 2000,
+    "frisch_lo_all": [
+     0.38977825256404086,
+     0.7831254414716435
+    ],
+    "frisch_lo_all_n_undefined": 0,
+    "frisch_hi_all": [
+     1.4920403368005335,
+     2.805099098070913
+    ],
+    "frisch_hi_all_n_undefined": 0,
+    "cov_all": [
+     0.00945134078172363,
+     0.03520347706527922
+    ],
+    "cov_all_n_undefined": 0,
+    "denom|pooled": [
+     0.005338391741540007,
+     0.026170422721903615
+    ],
+    "denom|pooled_n_undefined": 0,
+    "cov|pooled": [
+     0.00945134078172363,
+     0.03520347706527922
+    ],
+    "cov|pooled_n_undefined": 0,
+    "beta|pooled": [
+     1.1254640810198147,
+     2.348797257551758
+    ],
+    "beta|pooled_n_undefined": 0,
+    "frisch_lo|pooled": [
+     0.38977825256404086,
+     0.7831254414716435
+    ],
+    "frisch_lo|pooled_n_undefined": 0,
+    "frisch_hi|pooled": [
+     1.4920403368005335,
+     2.805099098070913
+    ],
+    "frisch_hi|pooled_n_undefined": 0,
+    "cons|pooled": [
+     -0.0016185879950776673,
+     0.007846139351887497
+    ],
+    "cons|pooled_n_undefined": 0,
+    "sigma2_h|pooled": [
+     0.01632293848700142,
+     0.023523532222647987
+    ],
+    "sigma2_h|pooled_n_undefined": 0,
+    "omega_mean|pooled": [
+     0.008415579773252581,
+     0.08697400845775836
+    ],
+    "omega_mean|pooled_n_undefined": 0,
+    "omega_excess_var|pooled": [
+     -0.006584598555102454,
+     0.020438940640301818
+    ],
+    "omega_excess_var|pooled_n_undefined": 0,
+    "denom|unpooled": [
+     0.0047807641814431,
+     0.025572350600832256
+    ],
+    "denom|unpooled_n_undefined": 0,
+    "cov|unpooled": [
+     0.00945134078172363,
+     0.03520347706527922
+    ],
+    "cov|unpooled_n_undefined": 0,
+    "beta|unpooled": [
+     1.1707428529293047,
+     2.599278871290386
+    ],
+    "beta|unpooled_n_undefined": 0,
+    "frisch_lo|unpooled": [
+     0.38977825256404086,
+     0.7831254414716435
+    ],
+    "frisch_lo|unpooled_n_undefined": 0,
+    "frisch_hi|unpooled": [
+     1.4920403368005335,
+     2.805099098070913
+    ],
+    "frisch_hi|unpooled_n_undefined": 0,
+    "cons|unpooled": [
+     -0.0020997436007215145,
+     0.0071551682243574544
+    ],
+    "cons|unpooled_n_undefined": 0,
+    "sigma2_h|unpooled": [
+     0.016757639748395753,
+     0.02425088188501207
+    ],
+    "sigma2_h|unpooled_n_undefined": 0,
+    "omega_mean|unpooled": [
+     0.01023264283676233,
+     0.09487348666094796
+    ],
+    "omega_mean|unpooled_n_undefined": 0,
+    "omega_excess_var|unpooled": [
+     -0.00942461334688139,
+     0.01935537548475636
+    ],
+    "omega_excess_var|unpooled_n_undefined": 0
+   },
+   "fieller": {
+    "pooled": {
+     "type": "bounded",
+     "lo": 1.1155311446137266,
+     "hi": 2.577742192145478
+    },
+    "unpooled": {
+     "type": "bounded",
+     "lo": 1.1558523317265759,
+     "hi": 2.8874707133637023
+    }
+   },
+   "identifiable_by_mode": {
+    "pooled": true,
+    "unpooled": true
+   },
+   "identifiable": true,
+   "primary_mode": "unpooled",
+   "fieller_sign": {
+    "pooled": {
+     "sign": 1,
+     "pieces": [
+      [
+       1.1155311446137266,
+       2.577742192145478
+      ]
+     ]
+    },
+    "unpooled": {
+     "sign": 1,
+     "pieces": [
+      [
+       1.1558523317265759,
+       2.8874707133637023
+      ]
+     ]
+    }
+   }
+  },
+  "M2": {
+   "n_unit": 239,
+   "n_unit_df": 239,
+   "sigma2_pool": 0.08131503408683173,
+   "sigma2_w": 0.04170212765957447,
+   "mean_dh": 0.04149232914923291,
+   "mean_dj": 0.06229660622966062,
+   "beta_naive": 0.6500848878463338,
+   "pool_gap": {
+    "n_one": 0,
+    "n_two": 239,
+    "s2pool_n2": NaN,
+    "tau2_n2": NaN,
+    "s2d_n1": NaN,
+    "gap": NaN,
+    "mean_gap": NaN
+   },
+   "by_mode": {
+    "pooled": {
+     "n_unit": 239,
+     "sigma2_h": 0.016744999697239468,
+     "denom": 0.02746744643881607,
+     "cov": 0.02874184308776974,
+     "var_h": 0.04421244613605554,
+     "vj": 0.06036130243202193,
+     "cons": 0.01378163266744637,
+     "beta": 1.046396619059307,
+     "frisch_lo": 0.6500848878463338,
+     "frisch_hi": 2.100119405971809,
+     "omega_mean": 0.018879173291007367,
+     "omega_excess_var": 0.03028593499944656
+    },
+    "unpooled": {
+     "n_unit": 239,
+     "sigma2_h": 0.017471524872152488,
+     "denom": 0.02674092126390305,
+     "cov": 0.02874184308776974,
+     "var_h": 0.04421244613605554,
+     "vj": 0.06036130243202193,
+     "cons": 0.013055107492533349,
+     "beta": 1.074826211263248,
+     "frisch_lo": 0.6500848878463338,
+     "frisch_hi": 2.100119405971809,
+     "omega_mean": 0.017699563293702973,
+     "omega_excess_var": 0.029468816121271595
+    }
+   },
+   "frisch_lo_all": 0.6500848878463338,
+   "frisch_hi_all": 2.100119405971809,
+   "cov_all": 0.02874184308776974,
+   "beta": 1.074826211263248,
+   "denom": 0.02674092126390305,
+   "sigma2_h": 0.017471524872152488,
+   "omega_mean": 0.017699563293702973,
+   "omega_excess_var": 0.029468816121271595,
+   "beta_pooled": 1.046396619059307,
+   "ci": {
+    "mean_dh": [
+     0.013908460826958654,
+     0.070348120504993
+    ],
+    "mean_dh_n_undefined": 0,
+    "mean_dj": [
+     0.029090706259380955,
+     0.09886835635070097
+    ],
+    "mean_dj_n_undefined": 0,
+    "sigma2_pool": [
+     0.0675199748718914,
+     0.09599858177911229
+    ],
+    "sigma2_pool_n_undefined": 0,
+    "sigma2_w": [
+     0.03247849940688019,
+     0.05111827994188057
+    ],
+    "sigma2_w_n_undefined": 0,
+    "beta_naive": [
+     0.42781383058802275,
+     0.8464926171772906
+    ],
+    "beta_naive_n_undefined": 0,
+    "pool_gap": [
+     null,
+     null
+    ],
+    "pool_gap_n_undefined": 2000,
+    "pool_mean_gap": [
+     null,
+     null
+    ],
+    "pool_mean_gap_n_undefined": 2000,
+    "pool_s2pool_n2": [
+     null,
+     null
+    ],
+    "pool_s2pool_n2_n_undefined": 2000,
+    "pool_s2d_n1": [
+     null,
+     null
+    ],
+    "pool_s2d_n1_n_undefined": 2000,
+    "frisch_lo_all": [
+     0.42781383058802275,
+     0.8464926171772906
+    ],
+    "frisch_lo_all_n_undefined": 0,
+    "frisch_hi_all": [
+     1.6184807790557565,
+     3.028303040564623
+    ],
+    "frisch_hi_all_n_undefined": 0,
+    "cov_all": [
+     0.015227400019211587,
+     0.04414547200079405
+    ],
+    "cov_all_n_undefined": 0,
+    "denom|pooled": [
+     0.013861305905938115,
+     0.04250739537044813
+    ],
+    "denom|pooled_n_undefined": 0,
+    "cov|pooled": [
+     0.015227400019211587,
+     0.04414547200079405
+    ],
+    "cov|pooled_n_undefined": 0,
+    "beta|pooled": [
+     0.7103876359122029,
+     1.5609739210051838
+    ],
+    "beta|pooled_n_undefined": 0,
+    "frisch_lo|pooled": [
+     0.42781383058802275,
+     0.8464926171772906
+    ],
+    "frisch_lo|pooled_n_undefined": 0,
+    "frisch_hi|pooled": [
+     1.6184807790557565,
+     3.028303040564623
+    ],
+    "frisch_hi|pooled_n_undefined": 0,
+    "cons|pooled": [
+     0.0049452754388071545,
+     0.023212521707242098
+    ],
+    "cons|pooled_n_undefined": 0,
+    "sigma2_h|pooled": [
+     0.01387037983453153,
+     0.019799117299903482
+    ],
+    "sigma2_h|pooled_n_undefined": 0,
+    "omega_mean|pooled": [
+     -0.010714583001378765,
+     0.04812020763999986
+    ],
+    "omega_mean|pooled_n_undefined": 0,
+    "omega_excess_var|pooled": [
+     0.014485557704306533,
+     0.04397763915955937
+    ],
+    "omega_excess_var|pooled_n_undefined": 0,
+    "denom|unpooled": [
+     0.012822086696627679,
+     0.041946078105432626
+    ],
+    "denom|unpooled_n_undefined": 0,
+    "cov|unpooled": [
+     0.015227400019211587,
+     0.04414547200079405
+    ],
+    "cov|unpooled_n_undefined": 0,
+    "beta|unpooled": [
+     0.729526189840994,
+     1.6492947631206905
+    ],
+    "beta|unpooled_n_undefined": 0,
+    "frisch_lo|unpooled": [
+     0.42781383058802275,
+     0.8464926171772906
+    ],
+    "frisch_lo|unpooled_n_undefined": 0,
+    "frisch_hi|unpooled": [
+     1.6184807790557565,
+     3.028303040564623
+    ],
+    "frisch_hi|unpooled_n_undefined": 0,
+    "cons|unpooled": [
+     0.004165035802723549,
+     0.022538946020997378
+    ],
+    "cons|unpooled_n_undefined": 0,
+    "sigma2_h|unpooled": [
+     0.014438961619784224,
+     0.02058076024824374
+    ],
+    "sigma2_h|unpooled_n_undefined": 0,
+    "omega_mean|unpooled": [
+     -0.012646097476516648,
+     0.04678100684675844
+    ],
+    "omega_mean|unpooled_n_undefined": 0,
+    "omega_excess_var|unpooled": [
+     0.012766964556498568,
+     0.04325632405004105
+    ],
+    "omega_excess_var|unpooled_n_undefined": 0
+   },
+   "fieller": {
+    "pooled": {
+     "type": "bounded",
+     "lo": 0.7176981086197395,
+     "hi": 1.6077990007094878
+    },
+    "unpooled": {
+     "type": "bounded",
+     "lo": 0.7366447020419292,
+     "hi": 1.6987078131251985
+    }
+   },
+   "identifiable_by_mode": {
+    "pooled": true,
+    "unpooled": true
+   },
+   "identifiable": true,
+   "primary_mode": "unpooled",
+   "fieller_sign": {
+    "pooled": {
+     "sign": 1,
+     "pieces": [
+      [
+       0.7176981086197395,
+       1.6077990007094878
+      ]
+     ]
+    },
+    "unpooled": {
+     "sign": 1,
+     "pieces": [
+      [
+       0.7366447020419292,
+       1.6987078131251985
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

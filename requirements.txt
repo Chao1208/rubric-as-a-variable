@@ -1,0 +1,17 @@
+# Offline analysis (L1 / L2) and tests; versions are the ones the released outputs were produced with.
+numpy==2.5.1
+scipy==1.18.1
+pandas==3.0.5
+statsmodels==0.15.0
+formulaic==1.2.2
+patsy==1.0.3
+scikit-learn==1.9.0
+matplotlib==3.11.1
+PyYAML==6.0.3
+pytest==9.1.1
+# Judge runner and data construction (L3 only)
+openai==2.48.0
+httpx==0.28.1
+python-dotenv==1.2.2
+opencc-python-reimplemented==0.1.7
+datasets==5.0.0

@@ -1,0 +1,78 @@
+# F3.2 线 B 被评模型（policy）清单 —— 105 / 107 / 108 的唯一来源
+# 撰写者：develop agent（线 B）　时间：2026-10-12 12:00
+#
+# 选择原则（探测结果见 results/probe/105_policy_probe.json，报告 F3.2 第 1 节）：
+#   · 跨厂商（Anthropic / OpenAI / Alibaba / Google / ByteDance / MiniMax / Moonshot，共 7 家 9 个）、跨强弱；
+#   · DeepSeek 家族未入选：deepseek-v3.x / r1 在主中转 404；v4.1-flash 可用但与代表 judge
+#     DeepSeek-V4-Flash 几乎同一模型，自评偏差与"写法效应"混在一起，且 9→10 个模型多 11% 判定量；
+#   · 已有回答直接复用（opus-5 / qwen3.6 / gpt-5.2 / qwen3.5，口径 = 16_gen_responses：t=0.7、单样本）；
+#   · 排除：Fable 5、Kimi K3（项目禁用）；gpt-5.6-sol（起草 442 条金标准判据）、
+#     Gemini 3.7 Flash（候选判据预筛）—— 判据作者/预筛者当被评模型会把"作者偏好"混进排名。
+#   · 与 judge / 判据生产的关系逐个记在 role 字段，分析时据此标注自评偏差。
+#
+# 判据生产链（来自 data/rubrics.jsonl / mutations*.jsonl / 20_prejudge 等）：
+#   gold 起草：Fable 5（1,139 条）、gpt-5.6-sol（442 条）；作者逐条审校
+#   预筛：Gemini 3.7 Flash、GLM-5.2、Kimi K3
+#   M0–M5 改写：gpt-5.2（生成）、claude-opus-5（审计）
+#   代表 judge：gpt-6-astra、claude-opus-5、DeepSeek-V4-Flash、GLM-5.2
+version: "0.1"
+gen_params: {temperature: 0.7, max_tokens: 16384, samples: 1}
+
+models:
+  # —— 复用已有回答 ——
+  - id: claude-opus-5
+    vendor: anthropic
+    tier: strong
+    source: data/responses.jsonl
+    role: "代表 judge 之一（自评）；M0 改写审计模型"
+  - id: qwen3.6-35b-a3b
+    vendor: alibaba
+    tier: weak
+    source: data/responses.jsonl
+    extra: {enable_thinking: false}
+    role: "无"
+  - id: gpt-5.2
+    vendor: openai
+    tier: strong
+    source: data/responses.gpt52-qwen35.jsonl
+    role: "全部判据改写 M0–M5 的生成模型（22_mutate / 44_gen_m0）——判据作者，不得作被评模型"
+    # 114（G11–G16 人类锚点包）按此字段把它排出被评名单（lib.package.split_anchor_models）；105/107/108 不读此字段
+    exclude_from_anchor: true
+  - id: qwen3.5-35b-a3b
+    vendor: alibaba
+    tier: weak
+    source: data/responses.gpt52-qwen35.jsonl
+    extra: {enable_thinking: false}
+    role: "无"
+  # —— 新生成（105_gen_policy_responses.py → data/responses_policy.jsonl）——
+  # gateway 字段 = 探测通过的中转名（lib.gateway 的 name，不含 url）
+  - id: gemini-3.1-pro-preview
+    vendor: google
+    tier: strong
+    source: data/responses_policy.jsonl
+    gateway: primary
+    role: "无（Gemini 3.7 Flash 做过预筛，同家族不同模型）"
+  - id: doubao-seed-2-0-lite-260428
+    vendor: bytedance
+    tier: mid
+    source: data/responses_policy.jsonl
+    gateway: primary
+    role: "无（doubao-seed-2-1-pro 是九 judge 面板成员，不是代表 judge）"
+  - id: MiniMax-M2.7
+    vendor: minimax
+    tier: mid
+    source: data/responses_policy.jsonl
+    gateway: primary
+    role: "无"
+  - id: kimi-k2.5
+    vendor: moonshot
+    tier: mid
+    source: data/responses_policy.jsonl
+    gateway: primary
+    role: "无（Kimi K3 做过预筛且项目禁用；K2.5 是同家族另一模型，非 judge）"
+  - id: gpt-4.1-mini
+    vendor: openai
+    tier: weak
+    source: data/responses_policy.jsonl
+    gateway: primary
+    role: "与代表 judge gpt-6-astra 同家族（家族偏好，非自评）"

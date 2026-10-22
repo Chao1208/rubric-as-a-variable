@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite both this repository and the paper it was released with."
+title: "rubric-as-a-variable: code and data for Rubric-as-a-Variable"
+abstract: >-
+  Code and data for a controlled study of rubric wording in LLM-judge evaluation: 240 Chinese tasks,
+  gold criteria and five single-property rewrites plus a paraphrase control, 8,762 judgment items judged by a
+  9-judge panel, per-annotator human labels (4,875 items with five annotators each, a test–retest
+  stability arm and ranking-anchor groups), verdict-only judge records, and offline analysis code that recomputes
+  every number and figure of the paper without model calls. Raw judge replies and annotator identities are not
+  released.
+type: dataset
+license: CC-BY-4.0
+repository-code: "https://github.com/Chao1208/rubric-as-a-variable"
+url: "https://github.com/Chao1208/rubric-as-a-variable"
+authors:
+  - family-names: Li
+    given-names: Chao
+  - family-names: Yu
+    given-names: Yingying
+keywords:
+  - LLM-as-a-judge
+  - rubric-based evaluation
+  - rubric design
+  - inter-annotator agreement
+  - correlated errors
+references:
+  - type: article
+    title: "Rubric-as-a-Variable: A Large-Scale Controlled Study of Rubric Design Properties and LLM-Judge Reliability"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:TBD"
+    authors:
+      - family-names: Li
+        given-names: Chao
+      - family-names: Yu
+        given-names: Yingying

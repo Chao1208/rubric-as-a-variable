@@ -1,0 +1,4 @@
+datasets==5.0.0
+openai==2.48.0
+python-dotenv==1.2.2
+opencc-python-reimplemented==0.1.7

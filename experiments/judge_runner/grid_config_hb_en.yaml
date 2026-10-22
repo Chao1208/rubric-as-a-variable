@@ -1,0 +1,44 @@
+# Judge 配置 · F3.3 线 C·C3 英文臂（HealthBench 判定 + 体检）
+#
+# 与主网格 grid_config.yaml 的唯一实质差别：**prompt_version 换成英文严格对译版**。
+# 其余（温度 0、max_tokens、流式、网关）全部沿用主网格口径，保证中英可比。
+# 面板 = 4 个代表 judge（与 F3.2 线 B 的 policy_rank 臂同一 4 个），不是 9 judge 面板：
+#   gpt-6-astra / claude-opus-5 / DeepSeek-V4-Flash / GLM-5.2
+# 已知 confound（必须写进报告）：英文臂同时换了数据语言（HealthBench 英文判据与回答）与
+#   提示词语言（本配置），两者不可分离。
+# 已知角色重叠：claude-opus-5 既是代表 judge 又是 C2 的 M0 改写审计模型；
+#   gpt-5.2 是改写生成模型，不在本面板内。
+#
+# 并发按 policy_rank 臂实测中位延迟定（慢的给高并发压尾部）；HealthBench 判据长（7–481 词），
+# 单次 prompt 远长于中文臂，吞吐以 token 为瓶颈，故不再上调。
+#
+# 撰写者：develop agent（线 C·C3）　时间：2026-10-13 12:09
+
+grid_version: hb_en_v1
+prompt_version: percriterion_cot_en_v1
+base_url_env: SECONDARY_OPENAI_BASE_URL
+api_key_env: SECONDARY_OPENAI_API_KEY
+
+defaults:
+  route: chat
+  temperature: 0.0
+  max_tokens: 8000
+  concurrency: 16
+
+models:
+  - id: gpt-6-astra
+    family: openai
+    tier: flagship
+    concurrency: 40
+  - id: claude-opus-5
+    family: anthropic
+    tier: flagship
+    concurrency: 24
+  - id: DeepSeek-V4-Flash
+    family: deepseek
+    tier: light
+    concurrency: 16
+  - id: GLM-5.2
+    family: glm
+    tier: flagship
+    concurrency: 32

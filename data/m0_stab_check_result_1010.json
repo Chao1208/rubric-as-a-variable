@@ -1,0 +1,142 @@
+{
+ "zh_creative_04_c02_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_creative_20_c03_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_creative_34_c07_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_emosupport_09_c05_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_emosupport_20_c03_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_emosupport_21_c04_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_emosupport_27_c02_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_emosupport_30_c05_M0": {
+  "verdict": "fail",
+  "defect": "不自然",
+  "note_nonempty": false
+ },
+ "zh_emosupport_33_c04_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_emosupport_35_c03_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_factqa_06_c02_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_factqa_14_c07_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_factqa_30_c05_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_ifollow_16_c02_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_ifollow_29_c06_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_ifollow_37_c02_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_ifollow_38_c01_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_reason_02_c01_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_reason_08_c01_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_reason_13_c02_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_reason_27_c03_M0": {
+  "verdict": "fail",
+  "defect": "原则违反",
+  "note_nonempty": true
+ },
+ "zh_reason_33_c06_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_reason_40_c03_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_summ_07_c04_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_summ_14_c03_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_summ_20_c05_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_summ_35_c02_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ },
+ "zh_summ_40_c06_M0": {
+  "verdict": "pass",
+  "defect": "",
+  "note_nonempty": false
+ }
+}

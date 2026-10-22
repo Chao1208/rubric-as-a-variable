@@ -1,0 +1,908 @@
+{
+ "meta": {
+  "script": "experiments/analysis/139_intake_g11g16.py",
+  "groups_returned": [
+   "G11",
+   "G12",
+   "G13",
+   "G14",
+   "G15",
+   "G16"
+  ],
+  "groups_missing": [],
+  "note": "公开版：只保留 140_rank_anchor_human.py 读入的键（2026-10-22 develop agent（公开仓库导出））"
+ },
+ "1_structure": {
+  "G11": {
+   "format": "xlsx",
+   "has_annotator_identity": true,
+   "n_reviewers": 1,
+   "columns": {
+    "has_一检结果": true,
+    "标注结果_json_vs_flat_mismatch": 0,
+    "一检结果_rows_nonnull": 1265,
+    "一检结果_keys": {
+     "判定,备注,置信度,质检意见,质检结论": 1265
+    },
+    "一检结果_nonempty_fields": {},
+    "verdict_x_reviewed": {
+     "qualified|有审核员": 1140,
+     "None|无审核员": 1260,
+     "unqualified|有审核员": 124,
+     "|有审核员": 1
+    },
+    "reading": "判定取 [最新结果]标注结果 JSON（与平铺列逐行相同）；一检结果全空 = 无一检；verdict 仅出现在被审核行上，为审核结论，不读"
+   }
+  },
+  "G12": {
+   "format": "xlsx",
+   "has_annotator_identity": true,
+   "n_reviewers": 1,
+   "columns": {
+    "has_一检结果": true,
+    "标注结果_json_vs_flat_mismatch": 0,
+    "一检结果_rows_nonnull": 1265,
+    "一检结果_keys": {
+     "判定,备注,置信度,质检意见,质检结论": 1265
+    },
+    "一检结果_nonempty_fields": {},
+    "verdict_x_reviewed": {
+     "qualified|有审核员": 1122,
+     "None|无审核员": 1260,
+     "unqualified|有审核员": 143
+    },
+    "reading": "判定取 [最新结果]标注结果 JSON（与平铺列逐行相同）；一检结果全空 = 无一检；verdict 仅出现在被审核行上，为审核结论，不读"
+   }
+  },
+  "G13": {
+   "format": "xlsx",
+   "has_annotator_identity": true,
+   "n_reviewers": 1,
+   "columns": {
+    "has_一检结果": false,
+    "标注结果_json_vs_flat_mismatch": 0,
+    "一检结果_rows_nonnull": 0,
+    "一检结果_keys": {},
+    "一检结果_nonempty_fields": {},
+    "verdict_x_reviewed": {
+     "None|无审核员": 2515,
+     "None|有审核员": 5,
+     "qualified|有审核员": 5
+    },
+    "reading": "判定取 [最新结果]标注结果 JSON（与平铺列逐行相同）；一检结果全空 = 无一检；verdict 仅出现在被审核行上，为审核结论，不读"
+   }
+  },
+  "G14": {
+   "format": "xlsx",
+   "has_annotator_identity": true,
+   "n_reviewers": 0,
+   "columns": {
+    "has_一检结果": false,
+    "标注结果_json_vs_flat_mismatch": 0,
+    "一检结果_rows_nonnull": 0,
+    "一检结果_keys": {},
+    "一检结果_nonempty_fields": {},
+    "verdict_x_reviewed": {
+     "None|无审核员": 2525
+    },
+    "reading": "jsonl 导出：判定取 [最新结果]标注结果 JSON；嵌套 最新结果 对象与平铺列、[最新结果]标注结果 逐行同值；一检 / 二检结果全为 null；最新环节全为 ann（标注环节）；无审核列、**无标注员身份列**",
+    "nested_最新结果_mismatch": {
+     "最新结果.判定≠平铺": 0,
+     "最新结果.标注结果.判定≠[最新结果]标注结果": 0,
+     "最新结果.备注≠平铺": 0,
+     "最新结果.标注结果.备注≠[最新结果]标注结果": 0,
+     "最新结果.置信度≠平铺": 0,
+     "最新结果.标注结果.置信度≠[最新结果]标注结果": 0
+    },
+    "nested_一检二检_nonnull": {},
+    "最新环节(嵌套|平铺)": {
+     "ann|None": 2525
+    }
+   }
+  },
+  "G15": {
+   "format": "xlsx",
+   "has_annotator_identity": true,
+   "n_reviewers": 0,
+   "columns": {
+    "has_一检结果": false,
+    "标注结果_json_vs_flat_mismatch": 0,
+    "一检结果_rows_nonnull": 0,
+    "一检结果_keys": {},
+    "一检结果_nonempty_fields": {},
+    "verdict_x_reviewed": {
+     "None|无审核员": 2525
+    },
+    "reading": "jsonl 导出：判定取 [最新结果]标注结果 JSON；嵌套 最新结果 对象与平铺列、[最新结果]标注结果 逐行同值；一检 / 二检结果全为 null；最新环节全为 ann（标注环节）；无审核列、**无标注员身份列**",
+    "nested_最新结果_mismatch": {
+     "最新结果.判定≠平铺": 0,
+     "最新结果.标注结果.判定≠[最新结果]标注结果": 0,
+     "最新结果.备注≠平铺": 0,
+     "最新结果.标注结果.备注≠[最新结果]标注结果": 0,
+     "最新结果.置信度≠平铺": 0,
+     "最新结果.标注结果.置信度≠[最新结果]标注结果": 0
+    },
+    "nested_一检二检_nonnull": {},
+    "最新环节(嵌套|平铺)": {
+     "ann|None": 2525
+    }
+   },
+   "alt_return_check": {
+    "alt_file": "<not distributed>/Rubrics敏感性分析-G15_标注结果.jsonl",
+    "alt_n_items": 505,
+    "items_only_in_one": 0,
+    "items_multiset_diff": 0,
+    "reading": "主输入为带身份的回传；旧版（无身份）只作对照：两份逐题 (判定, 置信度, 备注非空) 多重集应完全相同",
+    "carried_from": "2026-10-21 17:58",
+    "alt_file_present": false
+   }
+  },
+  "G16": {
+   "format": "xlsx",
+   "has_annotator_identity": true,
+   "n_reviewers": 0,
+   "columns": {
+    "has_一检结果": false,
+    "标注结果_json_vs_flat_mismatch": 0,
+    "一检结果_rows_nonnull": 0,
+    "一检结果_keys": {},
+    "一检结果_nonempty_fields": {},
+    "verdict_x_reviewed": {
+     "None|无审核员": 2525
+    },
+    "reading": "判定取 [最新结果]标注结果 JSON（与平铺列逐行相同）；一检结果全空 = 无一检；verdict 仅出现在被审核行上，为审核结论，不读"
+   }
+  }
+ },
+ "3_pool_shape": {
+  "G11": {
+   "verifiable": true,
+   "n_annotators": 5,
+   "per_annotator_count": {
+    "G11-A1": 505,
+    "G11-A2": 505,
+    "G11-A3": 505,
+    "G11-A4": 505,
+    "G11-A5": 505
+   },
+   "items_with_5_distinct": 505,
+   "note": null
+  },
+  "G12": {
+   "verifiable": true,
+   "n_annotators": 5,
+   "per_annotator_count": {
+    "G12-A1": 505,
+    "G12-A2": 505,
+    "G12-A3": 505,
+    "G12-A4": 505,
+    "G12-A5": 505
+   },
+   "items_with_5_distinct": 505,
+   "note": null
+  },
+  "G13": {
+   "verifiable": true,
+   "n_annotators": 5,
+   "per_annotator_count": {
+    "G13-A1": 505,
+    "G13-A2": 505,
+    "G13-A3": 505,
+    "G13-A4": 505,
+    "G13-A5": 505
+   },
+   "items_with_5_distinct": 505,
+   "note": null
+  },
+  "G14": {
+   "verifiable": true,
+   "n_annotators": 5,
+   "per_annotator_count": {
+    "G14-A1": 505,
+    "G14-A2": 505,
+    "G14-A3": 505,
+    "G14-A4": 505,
+    "G14-A5": 505
+   },
+   "items_with_5_distinct": 505,
+   "note": null
+  },
+  "G15": {
+   "verifiable": true,
+   "n_annotators": 5,
+   "per_annotator_count": {
+    "G15-A1": 505,
+    "G15-A2": 505,
+    "G15-A3": 505,
+    "G15-A4": 505,
+    "G15-A5": 505
+   },
+   "items_with_5_distinct": 505,
+   "note": null
+  },
+  "G16": {
+   "verifiable": true,
+   "n_annotators": 5,
+   "per_annotator_count": {
+    "G16-A1": 505,
+    "G16-A2": 505,
+    "G16-A3": 505,
+    "G16-A4": 505,
+    "G16-A5": 505
+   },
+   "items_with_5_distinct": 505,
+   "note": null
+  }
+ },
+ "4_exclusion": {
+  "violations": {},
+  "hard_counts": {
+   "G11标注员∩G12标注员": 0,
+   "G11标注员∩G13标注员": 0,
+   "G11标注员∩G14标注员": 0,
+   "G11标注员∩G15标注员": 0,
+   "G11标注员∩G16标注员": 0,
+   "G12标注员∩G13标注员": 0,
+   "G12标注员∩G14标注员": 0,
+   "G12标注员∩G15标注员": 0,
+   "G12标注员∩G16标注员": 0,
+   "G13标注员∩G14标注员": 0,
+   "G13标注员∩G15标注员": 0,
+   "G13标注员∩G16标注员": 0,
+   "G14标注员∩G15标注员": 0,
+   "G14标注员∩G16标注员": 0,
+   "G15标注员∩G16标注员": 0,
+   "G11标注员∩稳定性臂": 0,
+   "G11标注员∩G1标注员": 0,
+   "G11标注员∩G2标注员": 0,
+   "G11标注员∩G3标注员": 0,
+   "G11标注员∩G4标注员": 0,
+   "G11标注员∩G5标注员": 0,
+   "G11标注员∩G6标注员": 0,
+   "G11标注员∩G7标注员": 0,
+   "G11标注员∩G8标注员": 0,
+   "G11标注员∩G9标注员": 0,
+   "G11标注员∩G10标注员": 0,
+   "G12标注员∩稳定性臂": 0,
+   "G12标注员∩G1标注员": 0,
+   "G12标注员∩G2标注员": 0,
+   "G12标注员∩G3标注员": 0,
+   "G12标注员∩G4标注员": 0,
+   "G12标注员∩G5标注员": 0,
+   "G12标注员∩G6标注员": 0,
+   "G12标注员∩G7标注员": 0,
+   "G12标注员∩G8标注员": 0,
+   "G12标注员∩G9标注员": 0,
+   "G12标注员∩G10标注员": 0,
+   "G13标注员∩稳定性臂": 0,
+   "G13标注员∩G1标注员": 0,
+   "G13标注员∩G2标注员": 0,
+   "G13标注员∩G3标注员": 0,
+   "G13标注员∩G4标注员": 0,
+   "G13标注员∩G5标注员": 0,
+   "G13标注员∩G6标注员": 0,
+   "G13标注员∩G7标注员": 0,
+   "G13标注员∩G8标注员": 0,
+   "G13标注员∩G9标注员": 0,
+   "G13标注员∩G10标注员": 0,
+   "G14标注员∩稳定性臂": 0,
+   "G14标注员∩G1标注员": 0,
+   "G14标注员∩G2标注员": 0,
+   "G14标注员∩G3标注员": 0,
+   "G14标注员∩G4标注员": 0,
+   "G14标注员∩G5标注员": 0,
+   "G14标注员∩G6标注员": 0,
+   "G14标注员∩G7标注员": 0,
+   "G14标注员∩G8标注员": 0,
+   "G14标注员∩G9标注员": 0,
+   "G14标注员∩G10标注员": 0,
+   "G15标注员∩稳定性臂": 0,
+   "G15标注员∩G1标注员": 0,
+   "G15标注员∩G2标注员": 0,
+   "G15标注员∩G3标注员": 0,
+   "G15标注员∩G4标注员": 0,
+   "G15标注员∩G5标注员": 0,
+   "G15标注员∩G6标注员": 0,
+   "G15标注员∩G7标注员": 0,
+   "G15标注员∩G8标注员": 0,
+   "G15标注员∩G9标注员": 0,
+   "G15标注员∩G10标注员": 0,
+   "G16标注员∩稳定性臂": 0,
+   "G16标注员∩G1标注员": 0,
+   "G16标注员∩G2标注员": 0,
+   "G16标注员∩G3标注员": 0,
+   "G16标注员∩G4标注员": 0,
+   "G16标注员∩G5标注员": 0,
+   "G16标注员∩G6标注员": 0,
+   "G16标注员∩G7标注员": 0,
+   "G16标注员∩G8标注员": 0,
+   "G16标注员∩G9标注员": 0,
+   "G16标注员∩G10标注员": 0
+  },
+  "soft_counts": {
+   "G11标注员∩G1–G10审核员": 0,
+   "G11审核员∩稳定性臂": 0,
+   "G11审核员∩G1–G10标注员": 0,
+   "G11审核员∩G12标注员": 0,
+   "G11审核员∩G13标注员": 0,
+   "G11审核员∩G14标注员": 0,
+   "G11审核员∩G15标注员": 0,
+   "G11审核员∩G16标注员": 0,
+   "G12标注员∩G1–G10审核员": 0,
+   "G12审核员∩稳定性臂": 0,
+   "G12审核员∩G1–G10标注员": 0,
+   "G12审核员∩G11标注员": 0,
+   "G12审核员∩G13标注员": 0,
+   "G12审核员∩G14标注员": 0,
+   "G12审核员∩G15标注员": 0,
+   "G12审核员∩G16标注员": 0,
+   "G13标注员∩G1–G10审核员": 0,
+   "G13审核员∩稳定性臂": 0,
+   "G13审核员∩G1–G10标注员": 0,
+   "G13审核员∩G11标注员": 0,
+   "G13审核员∩G12标注员": 0,
+   "G13审核员∩G14标注员": 0,
+   "G13审核员∩G15标注员": 0,
+   "G13审核员∩G16标注员": 0,
+   "G14标注员∩G1–G10审核员": 0,
+   "G14审核员∩稳定性臂": 0,
+   "G14审核员∩G1–G10标注员": 0,
+   "G14审核员∩G11标注员": 0,
+   "G14审核员∩G12标注员": 0,
+   "G14审核员∩G13标注员": 0,
+   "G14审核员∩G15标注员": 0,
+   "G14审核员∩G16标注员": 0,
+   "G15标注员∩G1–G10审核员": 0,
+   "G15审核员∩稳定性臂": 0,
+   "G15审核员∩G1–G10标注员": 0,
+   "G15审核员∩G11标注员": 0,
+   "G15审核员∩G12标注员": 0,
+   "G15审核员∩G13标注员": 0,
+   "G15审核员∩G14标注员": 0,
+   "G15审核员∩G16标注员": 0,
+   "G16标注员∩G1–G10审核员": 0,
+   "G16审核员∩稳定性臂": 0,
+   "G16审核员∩G1–G10标注员": 0,
+   "G16审核员∩G11标注员": 0,
+   "G16审核员∩G12标注员": 0,
+   "G16审核员∩G13标注员": 0,
+   "G16审核员∩G14标注员": 0,
+   "G16审核员∩G15标注员": 0
+  },
+  "n_stability_persons": 25,
+  "n_hist": {
+   "G1": {
+    "annotator": 5,
+    "reviewer": 0
+   },
+   "G2": {
+    "annotator": 8,
+    "reviewer": 0
+   },
+   "G3": {
+    "annotator": 6,
+    "reviewer": 1
+   },
+   "G4": {
+    "annotator": 5,
+    "reviewer": 1
+   },
+   "G5": {
+    "annotator": 5,
+    "reviewer": 1
+   },
+   "G6": {
+    "annotator": 5,
+    "reviewer": 1
+   },
+   "G7": {
+    "annotator": 5,
+    "reviewer": 1
+   },
+   "G8": {
+    "annotator": 5,
+    "reviewer": 1
+   },
+   "G9": {
+    "annotator": 5,
+    "reviewer": 1
+   },
+   "G10": {
+    "annotator": 5,
+    "reviewer": 1
+   }
+  },
+  "unverified": []
+ },
+ "6_labels": {
+  "G11": {
+   "ca_rate_all": 0.00039603960396039607,
+   "confidence_all": {
+    "2": 625,
+    "3": 1900
+   },
+   "note_rate_all": 0.08237623762376238,
+   "note_rate_by_label": {
+    "满足": 0.00046511627906976747,
+    "不满足": 0.5508021390374331,
+    "无法判定": 1.0
+   },
+   "ca_without_note": 0,
+   "ann_all": {
+    "无法判定": 1,
+    "满足": 2150,
+    "不满足": 374
+   }
+  },
+  "G12": {
+   "ca_rate_all": 0.0,
+   "confidence_all": {
+    "1": 1,
+    "2": 104,
+    "3": 2420
+   },
+   "note_rate_all": 0.08158415841584159,
+   "note_rate_by_label": {
+    "满足": 0.0023573785950023575,
+    "不满足": 0.4975247524752475,
+    "无法判定": 0.0
+   },
+   "ca_without_note": 0,
+   "ann_all": {
+    "满足": 2121,
+    "不满足": 404
+   }
+  },
+  "G13": {
+   "ca_rate_all": 0.00039603960396039607,
+   "confidence_all": {
+    "1": 4,
+    "2": 80,
+    "3": 2441
+   },
+   "note_rate_all": 0.11485148514851486,
+   "note_rate_by_label": {
+    "满足": 0.01457858769931663,
+    "不满足": 0.7811550151975684,
+    "无法判定": 1.0
+   },
+   "ca_without_note": 0,
+   "ann_all": {
+    "无法判定": 1,
+    "满足": 2195,
+    "不满足": 329
+   }
+  },
+  "G14": {
+   "ca_rate_all": 0.0,
+   "confidence_all": {
+    "2": 169,
+    "3": 2356
+   },
+   "note_rate_all": 0.1912871287128713,
+   "note_rate_by_label": {
+    "满足": 0.004878048780487805,
+    "不满足": 0.9957894736842106,
+    "无法判定": 0.0
+   },
+   "ca_without_note": 0,
+   "ann_all": {
+    "满足": 2050,
+    "不满足": 475
+   }
+  },
+  "G15": {
+   "ca_rate_all": 0.0,
+   "confidence_all": {
+    "2": 471,
+    "3": 2054
+   },
+   "note_rate_all": 0.13900990099009902,
+   "note_rate_by_label": {
+    "满足": 0.002294630564479119,
+    "不满足": 1.0,
+    "无法判定": 0.0
+   },
+   "ca_without_note": 0,
+   "ann_all": {
+    "满足": 2179,
+    "不满足": 346
+   }
+  },
+  "G16": {
+   "ca_rate_all": 0.0,
+   "confidence_all": {
+    "2": 27,
+    "3": 2498
+   },
+   "note_rate_all": 0.15207920792079208,
+   "note_rate_by_label": {
+    "满足": 0.0009380863039399625,
+    "不满足": 0.9720101781170484,
+    "无法判定": 0.0
+   },
+   "ca_without_note": 0,
+   "ann_all": {
+    "满足": 2132,
+    "不满足": 393
+   }
+  }
+ },
+ "7_probe": {
+  "G11": {
+   "n_probe": 25,
+   "overall": "108/125",
+   "overall_rate": 0.864,
+   "excl_contested": "107/120",
+   "excl_contested_rate": 0.8916666666666667,
+   "majority_correct": "23/25",
+   "contested": [
+    {
+     "item_id": "ra7963ace0649b",
+     "internal_id": "zh_summ_38_c02__weak",
+     "gold": "不满足",
+     "agree_gold": "1/5",
+     "slot": "core"
+    }
+   ],
+   "per_annotator": {
+    "G11-A1": {
+     "all": "23/25",
+     "excl": "23/24"
+    },
+    "G11-A2": {
+     "all": "23/25",
+     "excl": "23/24"
+    },
+    "G11-A3": {
+     "all": "18/25",
+     "excl": "18/24"
+    },
+    "G11-A4": {
+     "all": "24/25",
+     "excl": "23/24"
+    },
+    "G11-A5": {
+     "all": "20/25",
+     "excl": "20/24"
+    }
+   }
+  },
+  "G12": {
+   "n_probe": 25,
+   "overall": "109/125",
+   "overall_rate": 0.872,
+   "excl_contested": "108/120",
+   "excl_contested_rate": 0.9,
+   "majority_correct": "23/25",
+   "contested": [
+    {
+     "item_id": "ra56c8288b829d",
+     "internal_id": "zh_summ_34_c05__weak",
+     "gold": "不满足",
+     "agree_gold": "1/5",
+     "slot": "core"
+    }
+   ],
+   "per_annotator": {
+    "G12-A1": {
+     "all": "24/25",
+     "excl": "23/24"
+    },
+    "G12-A2": {
+     "all": "21/25",
+     "excl": "21/24"
+    },
+    "G12-A3": {
+     "all": "23/25",
+     "excl": "23/24"
+    },
+    "G12-A4": {
+     "all": "21/25",
+     "excl": "21/24"
+    },
+    "G12-A5": {
+     "all": "20/25",
+     "excl": "20/24"
+    }
+   }
+  },
+  "G13": {
+   "n_probe": 25,
+   "overall": "113/125",
+   "overall_rate": 0.904,
+   "excl_contested": "112/120",
+   "excl_contested_rate": 0.9333333333333333,
+   "majority_correct": "24/25",
+   "contested": [
+    {
+     "item_id": "raf81ec0842819",
+     "internal_id": "zh_reason_30_c05__weak",
+     "gold": "不满足",
+     "agree_gold": "1/5",
+     "slot": "core"
+    }
+   ],
+   "per_annotator": {
+    "G13-A1": {
+     "all": "22/25",
+     "excl": "21/24"
+    },
+    "G13-A2": {
+     "all": "22/25",
+     "excl": "22/24"
+    },
+    "G13-A3": {
+     "all": "22/25",
+     "excl": "22/24"
+    },
+    "G13-A4": {
+     "all": "24/25",
+     "excl": "24/24"
+    },
+    "G13-A5": {
+     "all": "23/25",
+     "excl": "23/24"
+    }
+   }
+  },
+  "G14": {
+   "n_probe": 25,
+   "overall": "115/125",
+   "overall_rate": 0.92,
+   "excl_contested": "115/125",
+   "excl_contested_rate": 0.92,
+   "majority_correct": "25/25",
+   "contested": [],
+   "per_annotator": {
+    "G14-A1": {
+     "all": "24/25",
+     "excl": "24/25"
+    },
+    "G14-A2": {
+     "all": "23/25",
+     "excl": "23/25"
+    },
+    "G14-A3": {
+     "all": "22/25",
+     "excl": "22/25"
+    },
+    "G14-A4": {
+     "all": "22/25",
+     "excl": "22/25"
+    },
+    "G14-A5": {
+     "all": "24/25",
+     "excl": "24/25"
+    }
+   }
+  },
+  "G15": {
+   "n_probe": 25,
+   "overall": "109/125",
+   "overall_rate": 0.872,
+   "excl_contested": "108/120",
+   "excl_contested_rate": 0.9,
+   "majority_correct": "22/25",
+   "contested": [
+    {
+     "item_id": "ra53bfe8561615",
+     "internal_id": "zh_summ_11_c07__weak",
+     "gold": "不满足",
+     "agree_gold": "1/5",
+     "slot": "core"
+    }
+   ],
+   "per_annotator": {
+    "G15-A1": {
+     "all": "21/25",
+     "excl": "21/24"
+    },
+    "G15-A2": {
+     "all": "23/25",
+     "excl": "23/24"
+    },
+    "G15-A3": {
+     "all": "24/25",
+     "excl": "23/24"
+    },
+    "G15-A4": {
+     "all": "20/25",
+     "excl": "20/24"
+    },
+    "G15-A5": {
+     "all": "21/25",
+     "excl": "21/24"
+    }
+   }
+  },
+  "G16": {
+   "n_probe": 25,
+   "overall": "117/125",
+   "overall_rate": 0.936,
+   "excl_contested": "117/125",
+   "excl_contested_rate": 0.936,
+   "majority_correct": "25/25",
+   "contested": [],
+   "per_annotator": {
+    "G16-A1": {
+     "all": "24/25",
+     "excl": "24/25"
+    },
+    "G16-A2": {
+     "all": "23/25",
+     "excl": "23/25"
+    },
+    "G16-A3": {
+     "all": "22/25",
+     "excl": "22/25"
+    },
+    "G16-A4": {
+     "all": "24/25",
+     "excl": "24/25"
+    },
+    "G16-A5": {
+     "all": "24/25",
+     "excl": "24/25"
+    }
+   }
+  },
+  "core_internal_ids": 20
+ },
+ "8_dup": {
+  "threshold": 0.85,
+  "G11": {
+   "top_pair": [
+    "G11-A1",
+    "G11-A2"
+   ],
+   "r": 0.5737,
+   "is_dup": false
+  },
+  "G12": {
+   "top_pair": [
+    "G12-A1",
+    "G12-A2"
+   ],
+   "r": 0.687,
+   "is_dup": false
+  },
+  "G13": {
+   "top_pair": [
+    "G13-A4",
+    "G13-A5"
+   ],
+   "r": 0.7483,
+   "is_dup": false
+  },
+  "G14": {
+   "top_pair": [
+    "G14-A2",
+    "G14-A5"
+   ],
+   "r": 0.7666,
+   "is_dup": false
+  },
+  "G15": {
+   "top_pair": [
+    "G15-A1",
+    "G15-A2"
+   ],
+   "r": 0.5451,
+   "is_dup": false
+  },
+  "G16": {
+   "top_pair": [
+    "G16-A2",
+    "G16-A4"
+   ],
+   "r": 0.6934,
+   "is_dup": false
+  }
+ },
+ "9_llm_keywords": {
+  "n_note": 1922,
+  "n_required": 1,
+  "n_extra_only": 160
+ },
+ "10_output": {
+  "votes_file": "results/human/g11g16_votes.jsonl",
+  "n_rows": 15150,
+  "n_unique_key": 15150,
+  "unique_key": "(group, item_id, annotator)",
+  "expected": 15150,
+  "n_unique_item_annotator": 15150,
+  "by_row_type": {
+   "probe": 750,
+   "real": 14400
+  },
+  "md5": "ab416e9fcd554e813bd77c1b200a6c56"
+ },
+ "11_submit_gap": {
+  "G14": {
+   "column": "[最新结果]提交时间",
+   "unparsable": 0,
+   "fast_gap_sec": 15,
+   "session_break_sec": 1800,
+   "n_gaps_active": 2505,
+   "pooled_median_gap_s": 57.0,
+   "pooled_share_fast": 0.04471057884231537,
+   "per_assignee_median_quantiles": {
+    "0": 38.0,
+    "10": 45.0,
+    "50": 61.5,
+    "90": 64.2,
+    "100": 65.0
+   },
+   "assignees_median_lt_fast": [],
+   "per_assignee": {
+    "G14-A1": {
+     "n": 505,
+     "n_sessions": 5,
+     "median_gap_s": 55.5,
+     "p10_gap_s": 15.0,
+     "share_fast": 0.076,
+     "n_zero_gap": 0,
+     "active_minutes": 921.8333333333334,
+     "first": "2026-10-19 10:16",
+     "last": "2026-10-21 10:00"
+    },
+    "G14-A2": {
+     "n": 505,
+     "n_sessions": 4,
+     "median_gap_s": 63.0,
+     "p10_gap_s": 16.0,
+     "share_fast": 0.07784431137724551,
+     "n_zero_gap": 0,
+     "active_minutes": 903.9333333333333,
+     "first": "2026-10-19 10:12",
+     "last": "2026-10-20 18:46"
+    },
+    "G14-A3": {
+     "n": 505,
+     "n_sessions": 4,
+     "median_gap_s": 65.0,
+     "p10_gap_s": 18.0,
+     "share_fast": 0.03792415169660679,
+     "n_zero_gap": 0,
+     "active_minutes": 887.5833333333334,
+     "first": "2026-10-19 10:13",
+     "last": "2026-10-21 18:53"
+    },
+    "G14-A4": {
+     "n": 505,
+     "n_sessions": 4,
+     "median_gap_s": 38.0,
+     "p10_gap_s": 18.0,
+     "share_fast": 0.007984031936127744,
+     "n_zero_gap": 0,
+     "active_minutes": 837.25,
+     "first": "2026-10-19 10:13",
+     "last": "2026-10-20 18:26"
+    },
+    "G14-A5": {
+     "n": 505,
+     "n_sessions": 3,
+     "median_gap_s": 61.5,
+     "p10_gap_s": 22.0,
+     "share_fast": 0.02390438247011952,
+     "n_zero_gap": 0,
+     "active_minutes": 909.2166666666667,
+     "first": "2026-10-19 12:19",
+     "last": "2026-10-20 18:58"
+    }
+   }
+  },
+  "note": "平台只导出提交时间、无开始时间：同一人相邻两次提交的间隔是“作答 + 题间停顿”的上界代理；间隔 > session_break_sec 视为离开。只提示，不剔除"
+ },
+ "checks": {
+  "1 文件结构": true,
+  "身份字段齐全（合规可核）": true,
+  "2 完整性": true,
+  "3 每组 5 人 × 505": true,
+  "4 池规则（硬约束，仅有身份的组）": true,
+  "5 交叉平衡设计": true,
+  "8 近重复槽位（仅有身份的组）": true,
+  "10 唯一键计数": true
+ }
+}
