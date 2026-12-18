@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import errno
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -373,6 +374,9 @@ def _set_state(name: str, s: str, info: dict) -> None:
 def run_step(step: tuple, workers: int) -> None:
     """单步（在子进程里跑）：产出全部晚于开始时间才算完成（脚本可能读自己上一次的产出，故不预先删除）。"""
     name, args, outs, _ = step
+    # make_work also copies the reference files. Record their metadata before each step.
+    targets = {o: WORK / "results/analysis" / o for o in outs}
+    previous = {o: p.stat().st_mtime_ns if p.exists() else None for o, p in targets.items()}
     t0 = time.time()
     _set_state(name, "running", {"pid": os.getpid(), "start": t0})
     with open(LOGS / f"{name}.log", "ab") as log:
@@ -384,17 +388,20 @@ def run_step(step: tuple, workers: int) -> None:
             rest = [str(WORK / x) if x.endswith(".html") else x for x in args[1:]]   # 报告输出落在 work 副本内
             rc = subprocess.run([PY, str(WORK / args[0]), *rest], cwd=WORK, stdout=log,
                                 stderr=subprocess.STDOUT).returncode
-    fresh = [o for o in outs if (WORK / "results/analysis" / o).exists()
-             and (WORK / "results/analysis" / o).stat().st_mtime >= t0 - 1]
+    fresh = [o for o, path in targets.items() if path.is_file()
+             and path.stat().st_mtime_ns != previous[o] and path.stat().st_mtime >= t0 - 1]
+    digests = {o: hashlib.sha256(targets[o].read_bytes()).hexdigest() for o in fresh}
     ok = rc == 0 and len(fresh) == len(outs)
     _set_state(name, "done" if ok else "failed", {"rc": rc, "sec": round(time.time() - t0, 1),
-                                                 "fresh": fresh, "missing": sorted(set(outs) - set(fresh))})
+                                                 "fresh": fresh, "sha256": digests,
+                                                 "missing": sorted(set(outs) - set(fresh))})
 
 
 def cmd_run(jobs: int, workers: int) -> int:
     if not acquire_lock():
         return 0
     try:
+        LOGS.mkdir(parents=True, exist_ok=True)  # foreground run also needs step logs
         make_work()
         print(f"[l2 {time.strftime('%T')}] work 副本就绪：{WORK}", flush=True)
         for s in STEPS:                                   # 上次中断留下的 running → 重跑
@@ -406,6 +413,8 @@ def cmd_run(jobs: int, workers: int) -> int:
         while True:
             for n, p in list(procs.items()):
                 if p.poll() is not None:
+                    if p.returncode or step_state(n) not in ("done", "failed"):
+                        _set_state(n, "failed", {"rc": p.returncode, "error": "incomplete child"})
                     del procs[n]
                     print(f"[l2 {time.strftime('%T')}] {n} → {step_state(n)}", flush=True)
             st = {s[0]: step_state(s[0]) for s in STEPS}
@@ -439,6 +448,33 @@ def cmd_status() -> int:
 
 
 def cmd_check(only: Optional[List[str]]) -> int:
+    names = {step[0] for step in STEPS}
+    if only is not None and (not only or not set(only) <= names):
+        print("[l2 check] --only 需要至少一个已登记的步骤编号")
+        return 1
+    if only and not any(outs for name, _, outs, _ in STEPS if name in only):
+        print("[l2 check] 所选步骤没有独立检查目标。108 的最终文件请选 108h")
+        return 1
+    # 新建工作区会复制发布的 JSON。开始数值比较前，先确认真实重算已完成。
+    invalid = []
+    for name, _, outs, _ in STEPS:
+        if only and name not in only:
+            continue
+        try:
+            state = json.loads((STATE / f"{name}.done").read_text(encoding="utf-8"))
+            digests = {o: hashlib.sha256((WORK / "results/analysis" / o).read_bytes()).hexdigest()
+                       for o in outs}
+            complete = (isinstance(state, dict) and state.get("rc") == 0
+                        and state.get("sha256") == digests
+                        and state.get("missing") == [] and state.get("fresh") == outs
+                        and not any((STATE / f"{name}.{flag}").exists() for flag in ("running", "failed")))
+        except (OSError, ValueError):
+            complete = False
+        if not complete:
+            invalid.append(name)
+    if invalid:
+        print(f"[l2 check] 以下步骤没有完整重算记录或产物已变，请使用新副本重算：{invalid}")
+        return 1
     bad, n = {}, 0
     for name, _, outs, _ in STEPS:
         if only and name not in only:
@@ -468,8 +504,8 @@ def cmd_check(only: Optional[List[str]]) -> int:
                 bad[o] = d
     for o, d in bad.items():
         print(f"[l2 check] {o} 不一致：" + "；".join(d[:5]))
-    print(f"[l2 check] {n} 份 json 比对，逐位一致 {n - len(bad)}，不一致 {len(bad)}")
-    return 1 if bad else 0
+    print(f"[l2 check] {n} 份 json 比对，按上述规则一致 {n - len(bad)}，不一致 {len(bad)}")
+    return int(bool(bad) or n == 0)  # 不能把空检查当作复算成功
 
 
 def main() -> int:

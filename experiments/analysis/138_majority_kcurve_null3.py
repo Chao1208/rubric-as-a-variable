@@ -34,6 +34,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import importlib.util
 import json
 import os
@@ -392,7 +393,7 @@ def stage_launch(n_workers: int) -> None:
     """清孤儿与陈旧锁 → 生成仿真数据 → tmux 起 n 个 worker（进程归 tmux 持有）。"""
     me = Path(__file__).resolve()
     subprocess.run(["tmux", "kill-session", "-t", TMUX], capture_output=True)
-    killed = kill_orphans(rf"{me.name} --stage worker")
+    killed = kill_orphans(re.escape(str(me)) + r" --stage worker\b")
     CHUNKS.mkdir(parents=True, exist_ok=True)
     for lk in CHUNKS.glob("*.lock"):
         lk.unlink()

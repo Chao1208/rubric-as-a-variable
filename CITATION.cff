@@ -3,11 +3,11 @@ message: "If you use this code or data, please cite both this repository and the
 title: "rubric-as-a-variable: code and data for Rubric-as-a-Variable"
 abstract: >-
   Code and data for a controlled study of rubric wording in LLM-judge evaluation: 240 Chinese tasks,
-  gold criteria and five single-property rewrites plus a paraphrase control, 8,762 judgment items judged by a
-  9-judge panel, per-annotator human labels (4,875 items with five annotators each, a test–retest
-  stability arm and ranking-anchor groups), verdict-only judge records, and offline analysis code that recomputes
-  every number and figure of the paper without model calls. Raw judge replies and annotator identities are not
-  released.
+  gold criteria, five specified rewrite recipes and a paraphrase control. This deposit includes 8,762
+  constructed items, verdicts from a nine-judge panel, anonymous human labels, and tools for reproducing
+  the released subset of the paper. The correction release includes tie-aware ranking outputs and
+  paper figure rendering for the original preprint and the 1.1 revision. Raw judge replies, annotator
+  identities and the additional-vote follow-up records are excluded.
 type: dataset
 license: CC-BY-4.0
 repository-code: "https://github.com/Chao1208/rubric-as-a-variable"
@@ -27,11 +27,18 @@ references:
   - type: article
     title: "Rubric-as-a-Variable: A Large-Scale Controlled Study of Rubric Design Properties and LLM-Judge Reliability"
     year: 2026
+    url: "https://arxiv.org/abs/2612.22475v1"
     identifiers:
       - type: other
-        value: "arXiv:TBD"
+        value: "arXiv:2612.22475v1"
     authors:
       - family-names: Li
         given-names: Chao
       - family-names: Yu
         given-names: Yingying
+      - family-names: Sheng
+        given-names: Ruixia
+      - family-names: Wang
+        given-names: Tao
+      - family-names: Wu
+        given-names: Bengu

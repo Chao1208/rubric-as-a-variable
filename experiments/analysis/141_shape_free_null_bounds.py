@@ -27,6 +27,7 @@ v7：138 仿真块的偏差拆分（S0 / S1）原样读出。
 from __future__ import annotations
 
 import argparse
+import re
 import importlib.util
 import itertools
 import json
@@ -254,7 +255,7 @@ def stage_worker(wid: int) -> None:
 def stage_launch(n_workers: int) -> None:
     me = Path(__file__).resolve()
     subprocess.run(["tmux", "kill-session", "-t", TMUX], capture_output=True)
-    killed = kill_orphans(rf"{me.name} --stage worker")
+    killed = kill_orphans(re.escape(str(me)) + r" --stage worker\b")
     CHUNKS.mkdir(parents=True, exist_ok=True)
     for lk in CHUNKS.glob("*.lock"):
         lk.unlink()

@@ -417,3 +417,41 @@ def test_rank_shift_perm_null_and_consistent_shift():
     assert r2["sd"]["p"] < 0.05
     with pytest.raises(ValueError):
         RK.rank_shift_perm(X[:1], X[:1])
+
+
+def test_mean_score_ties_do_not_depend_on_column_order():
+    # 人工 gold 的分子。两组共四个并列对，其余 24 对与评委同向。
+    h = np.array([128, 128, 124, 124, 134, 124, 120, 106]) / 174
+    j = np.array([538, 516, 502, 512, 551, 503, 491, 432]) / 696
+    h[0] = np.nextafter(h[0], 0)
+    h[3] = np.nextafter(h[3], 0)
+    h[5] = np.nextafter(h[5], 1)
+    raw = h.copy()
+    for k in [np.arange(8), np.arange(8)[::-1]]:
+        assert RK.leaderboard_flip(h[k], j[k])["tau"] == pytest.approx(np.sqrt(24 / 28))
+        X, Y = np.tile(h[k], (2, 1)), np.tile(j[k], (2, 1))
+        assert RK.rank_agreement(X, Y, b=3)["tau"]["est"] == pytest.approx(np.sqrt(24 / 28))
+        assert RK.rank_shift_point(X, Y)["tau"] == pytest.approx(np.sqrt(24 / 28))
+        assert RK.tau_shift(X, Y, Y, b=3)["tau_test"]["est"] == pytest.approx(np.sqrt(24 / 28))
+        np.testing.assert_array_equal(RK.rank_shift_point(X, Y)["dscore"], j[k] - h[k])
+    np.testing.assert_array_equal(h, raw)
+    np.testing.assert_array_equal(RK.ranks(h), [2.5, 2.5, 5, 5, 1, 5, 7, 8])
+
+
+def test_tie_group_has_bounded_diameter():
+    # 严格小于容差，不能沿相邻分数传递到整个链，缺失值保持不变。
+    x = np.array([1.5, 0, 0.75, 1.0]) * RK.TIE_TOL
+    np.testing.assert_array_equal(RK.ranks(x), [1.5, 3.5, 3.5, 1.5])
+    np.testing.assert_array_equal(RK.ranks([0.0, RK.TIE_TOL]), [2, 1])
+    assert np.isnan(RK._rank_values([float("nan")])[0])
+    assert np.isnan(RK.leaderboard_flip([0, 1e-16], [1, 0])["tau"])
+
+
+def test_ties_affect_only_rank_statistics():
+    x = np.tile([0.1 + 0.2, 0.3, 0.2, 0.1], (2, 1))
+    y = np.tile([0.3, 0.3, 0.2, 0.1], (2, 1))
+    assert RK.rank_agreement(x, y, b=3)["rho"]["est"] == pytest.approx(1)
+    obs = RK.rank_shift_point(x, y)
+    assert obs["maxshift"] == 0
+    assert obs["dmean"] == (y[0] - x[0]).mean() != 0
+    assert obs["sd"] > 0

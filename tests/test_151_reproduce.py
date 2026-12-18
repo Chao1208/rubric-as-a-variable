@@ -97,3 +97,49 @@ def test_apply_tol_only_on_matching_paths():
     assert n == 2 and b["glmm"] == a["glmm"] and R.json_diff(a, b) == ["/gee/x: 1.0 ≠ 1.000001"]
     b2 = {"glmm": {"x": 1.1, "t": [2.0]}, "gee": {"x": 1.0}}
     assert R.apply_tol(a, b2, re.compile(r"/glmm(/|$)"), 1e-4) == 0 and R.json_diff(a, b2)
+
+def _scratch(monkeypatch, tmp_path):
+    for attr in ("WORK", "LOGS", "LOCK", "STATE"):
+        monkeypatch.setattr(R, attr, tmp_path / attr)
+    monkeypatch.setattr(R, "ROOT", tmp_path / "reference")
+    monkeypatch.setattr(R, "make_work", lambda: None)
+    monkeypatch.setattr(R, "STEPS", [])
+
+
+def test_fresh_foreground_logdir(monkeypatch, tmp_path):
+    _scratch(monkeypatch, tmp_path)
+    assert R.cmd_run(jobs=1, workers=1) == 0
+    assert R.LOGS.is_dir()
+
+
+def test_untouched_reference_is_never_a_recalculation(monkeypatch, tmp_path):
+    _scratch(monkeypatch, tmp_path)
+    R.LOGS.mkdir()
+    name = "a.json"
+    for base in (R.ROOT, R.WORK):
+        (base / "results/analysis").mkdir(parents=True)
+        (base / "results/analysis" / name).write_text("{}")
+    step = ("demo", ["fake.py"], [name], [])
+    R.STEPS.append(step)
+    assert R.cmd_check(None) == 1
+    from types import SimpleNamespace
+    monkeypatch.setattr(R.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=0))
+    R.run_step(step, 1)
+    assert R.step_state("demo") == "failed"
+    assert R.cmd_check(None) == 1
+    target = R.WORK / "results/analysis" / name
+    target.unlink()
+
+    def recompute(*args, **kwargs):
+        target.write_text("{}")
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(R.subprocess, "run", recompute)
+    R.run_step(step, 1)
+    assert R.cmd_check(None) == 0
+    target.write_text("{ }")
+    assert R.cmd_check(None) == 1
+    target.unlink()
+    assert R.cmd_check(None) == 1
+    assert R.cmd_check([]) == 1
+    assert R.cmd_check(["unknown"]) == 1

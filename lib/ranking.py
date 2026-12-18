@@ -114,10 +114,34 @@ def pair_margins(s: np.ndarray) -> np.ndarray:
     return d
 
 
+def _rank_values(scores: Sequence[float]) -> np.ndarray:
+    """仅在计算秩时消除累加尾差。有限分数升序排列，每组距最小值须小于 TIE_TOL。
+
+    分组与模型顺序无关，避免相邻小差跨组累积。原始均值、分差与方差均保留原精度。
+    """
+    x = np.array(scores, dtype=float, copy=True)
+    if x.ndim != 1:
+        raise ValueError("排名需要一维得分向量")
+    low = None
+    for i in np.argsort(x):
+        if not np.isfinite(x[i]):
+            continue
+        if low is None or x[i] - low >= TIE_TOL:
+            low = x[i]
+        else:
+            x[i] = low
+    return x
+
+
+def _score_tau(a: Sequence[float], b: Sequence[float]) -> float:
+    """对平均得分先识别并列，再调用原有 Kendall τ-b 实现。"""
+    return kendall_tau(_rank_values(a), _rank_values(b))
+
+
 def ranks(s: Sequence[float]) -> np.ndarray:
     """名次（1 = 最高分；并列取平均名次）。"""
     from scipy.stats import rankdata
-    return rankdata(-np.asarray(s, dtype=float), method="average")
+    return rankdata(-_rank_values(s), method="average")
 
 
 def leaderboard_flip(s_ref: np.ndarray, s_test: np.ndarray) -> dict:
@@ -129,7 +153,7 @@ def leaderboard_flip(s_ref: np.ndarray, s_test: np.ndarray) -> dict:
     出处：本文（翻转率定义复用 `formulas.flip_stats`）。
     """
     out = F.flip_stats(pair_margins(s_test), pair_margins(s_ref))
-    out["tau"] = kendall_tau(list(s_ref), list(s_test))
+    out["tau"] = _score_tau(s_ref, s_test)
     return out
 
 
@@ -169,7 +193,7 @@ def tau_shift(XR: np.ndarray, XT: np.ndarray, XN: np.ndarray, *, b: int = 2000, 
         nan = {"est": float("nan"), "ci": [float("nan")] * 2}
         return {"n_tasks": 0, "tau_test": nan, "tau_noise": nan, "delta": nan}
     rng = np.random.default_rng() if rng is None else rng
-    tau = lambda A, idx: kendall_tau(list(model_scores(XR, idx)), list(model_scores(A, idx)))
+    tau = lambda A, idx: _score_tau(model_scores(XR, idx), model_scores(A, idx))
     bt, bn = np.empty(b), np.empty(b)
     for i in range(b):
         idx = rng.integers(0, n, n)
@@ -625,7 +649,7 @@ def rank_shift_point(XA: np.ndarray, XB: np.ndarray, idx: Optional[np.ndarray] =
     """
     sa, sb = model_scores(XA, idx), model_scores(XB, idx)
     fl = F.flip_stats(pair_margins(sb), pair_margins(sa))
-    return {"tau": kendall_tau(list(sa), list(sb)), "flip": fl.get("flip", float("nan")),
+    return {"tau": _score_tau(sa, sb), "flip": fl.get("flip", float("nan")),
             "sd": shift_sd(XA, XB, idx), "maxshift": max_rank_shift(sa, sb), "dmean": float(np.mean(sb - sa)),
             "dscore": sb - sa}
 
@@ -687,7 +711,8 @@ def rank_agreement(XA: np.ndarray, XB: np.ndarray, *, b: int = 2000, rng=None) -
 
     def st(idx):
         sa, sb = model_scores(XA, idx), model_scores(XB, idx)
-        return kendall_tau(list(sa), list(sb)), A.spearman(sa, sb), float(np.mean(sb - sa))
+        ra, rb = _rank_values(sa), _rank_values(sb)
+        return kendall_tau(ra, rb), A.spearman(ra, rb), float(np.mean(sb - sa))
 
     o = st(None)
     d = np.array([st(rng.integers(0, n, n)) for _ in range(b)], float)

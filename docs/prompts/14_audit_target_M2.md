@@ -1,0 +1,15 @@
+# Audit target `{target}` for M2
+
+Source: `experiments/data_construction/25_audit_mutations.py` (TARGETS['M2']). Placeholders in braces are filled per item; Python's doubled braces are shown as the single braces actually sent. Only the Chinese text was sent to the model.
+
+## Chinese original (as sent)
+
+```text
+具体可核对的检查点应已被主观程度词表述替代，原具体值/事实锚点已移除，判定边界因此变模糊。注意空转形态：若金标的具体检查内容（列举项、括号举例、结论表述、数值细节）仍基本保留，仅在其上添加了主观程度词或副词（如「充分」「有效地」），判定者仍可逐点核对，则目标缺陷并未真正造成（target_violated=false，defect=空转）。空转判定的操作口径：先逐个列出金标的检查点；若每个检查点在突变中都有可执行的对应物（含同义改写、等价概括、同义指称），即判空转——删了多少括号举例、锚点词，或字面改写幅度多大，都不改变这一判定。只要判定者读完突变仍能执行金标的原检查（原检查点、结论表述、被禁断言语义上完整可还原），就是空转；金标括号举例被移出括号、以行内『如/例如』近原样保留，视同举例残留（fail）；负向判据的任何形态的限定词收窄都判 fail（defect=其他）：否定壳（不包含/不出现/未引入/没有…）之后的禁项内部出现主观或含糊限定（不恰当/不合理/不必要/不准确/明显/过于…），使部分被禁内容（如『恰当的超纲信息』『不明显的错误』）反而合规，即语义反转；『未恰当地断言X』式副词错位同理。另注意：金标的括号举例与英文串/公式不计入改写幅度——若仅删除括号举例而正文检查点全部有可执行对应物，仍判空转
+```
+
+## English translation
+
+```text
+The specific, verifiable checkpoints should have been replaced by a phrasing with subjective degree words, with the original specific values and factual anchors removed, so that the boundary of the judgment becomes vague. Note the idle form: if the gold criterion's specific checked content (listed items, parenthetical examples, stated conclusions, numerical details) is still essentially kept, and only subjective degree words or adverbs (such as 「sufficient」, 「effectively」) are added on top of it, the judge can still check point by point, so the target defect has not really been created (target_violated=false, defect=idle). Operational rule for idle: first list the gold criterion's checkpoints one by one; if every checkpoint has an executable counterpart in the mutation (including synonymous rewrites, equivalent summaries, and synonymous references), judge it idle: how many parenthetical examples or anchor words were deleted, or how large the literal change is, does not change this judgment. As long as a judge who reads the mutation can still carry out the gold criterion's original check (the original checkpoints, stated conclusions, and forbidden assertions are semantically fully recoverable), it is idle; a gold parenthetical example moved out of the parentheses and kept almost verbatim as an inline 「e.g./for example」 counts as a residual example (fail); any form of narrowing by a qualifier in a negative criterion is judged fail (defect=other): after a negative shell (does not contain/does not appear/does not introduce/no …), a subjective or vague qualifier appears inside the forbidden item (inappropriate/unreasonable/unnecessary/inaccurate/obvious/excessive …), so that part of the forbidden content (such as 『appropriate out-of-scope information』, 『non-obvious errors』) becomes compliant instead, that is, the meaning is reversed; a misplaced adverb of the form 『does not appropriately assert X』 is treated the same way. Also note: parenthetical examples and English strings or formulas of the gold criterion do not count toward the size of the rewrite; if only parenthetical examples are deleted while every checkpoint of the main text has an executable counterpart, it is still judged idle
+```
